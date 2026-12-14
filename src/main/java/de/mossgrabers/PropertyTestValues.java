@@ -34,7 +34,7 @@ public class PropertyTestValues<V extends Value<?>, T>
     /**
      * Constructor.
      *
-     * @param name The name of the propery
+     * @param name The name of the property
      * @param property The property
      * @param defaultValue The default value to test
      * @param minValue The minimum value to test
@@ -50,7 +50,7 @@ public class PropertyTestValues<V extends Value<?>, T>
     /**
      * Constructor.
      *
-     * @param name The name of the propery
+     * @param name The name of the property
      * @param property The property
      * @param defaultValues The default values to test
      * @param minValue The minimum value to test
@@ -66,7 +66,7 @@ public class PropertyTestValues<V extends Value<?>, T>
     /**
      * Constructor.
      *
-     * @param name The name of the propery
+     * @param name The name of the property
      * @param property The property
      * @param defaultValues The default values to test
      * @param minValue The minimum value to test

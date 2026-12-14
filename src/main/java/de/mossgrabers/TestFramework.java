@@ -35,26 +35,28 @@ import de.mossgrabers.module.BrowserModule;
 
 
 /**
- * Testframework for Bitwig Studio Value properties.
+ * Test framework for Bitwig Studio Value properties.
  *
  * @author J&uuml;rgen Mo&szlig;graber
  */
 public class TestFramework
 {
-    private static final String []                      VALUE_ACCESS       =
+    /** The options for testing the value access. */
+    public static final String []                       VALUE_ACCESS       =
     {
         "Getter",
         "Observer",
         "Both"
     };
 
+    /** The delay to wait for an answer from Bitwig. */
+    public static final int                             ANSWER_DELAY       = 100;
+
     private static final String                         OBSERVING_PROPERTY = "Observing property ";
-    private static final int                            ANSWER_DELAY       = 100;
     private static final Set<Class<? extends Value<?>>> SETTABLE_CLASSES   = Set.of (SettableBooleanValue.class, SettableStringValue.class, SettableIntegerValue.class, SettableDoubleValue.class, SettableRangedValue.class);
     private static final Set<Boolean>                   BOOLEAN_OPTS       = Set.of (Boolean.FALSE, Boolean.TRUE);
 
-    ConsoleLogger                                       logger;
-
+    private final ConsoleLogger                         logger;
     private final ControllerHost                        host;
     private final LinkedList<Runnable>                  scheduler          = new LinkedList<> ();
     private SettableEnumValue                           valueAccessSetting;
@@ -88,9 +90,8 @@ public class TestFramework
      * Mark a new section for a module test.
      *
      * @param moduleName The name of the module
-     * @param setting The setting for dis-/enabling the test module
      */
-    public void beginModuleTest (final String moduleName, final SettableEnumValue setting)
+    public void beginModuleTest (final String moduleName)
     {
         this.host.scheduleTask (() -> this.scheduleFunction (new ModuleSection (moduleName)), ANSWER_DELAY);
     }
@@ -616,7 +617,7 @@ public class TestFramework
     {
         this.logPropertyName (propertyObject);
 
-        // Test if the expected default value ist set
+        // Test if the expected default value is set
         final Object value = this.getPropertyValue (propertyObject.getProperty ());
         this.scheduleFunction (() -> this.assertEquals ("Default", propertyObject.getDefaultValues (), value));
         return (T) value;
@@ -1099,17 +1100,26 @@ public class TestFramework
     }
 
 
-    class ModuleSection implements Runnable
+    /**
+     * Prints the header of a module section when executed.
+     */
+    private final class ModuleSection implements Runnable
     {
-        String moduleName;
+        private final String moduleName;
 
 
+        /**
+         * Constructor.
+         *
+         * @param moduleName The name of the module
+         */
         public ModuleSection (final String moduleName)
         {
             this.moduleName = moduleName;
         }
 
 
+        /** {@inheritDoc} */
         @Override
         public void run ()
         {

@@ -34,12 +34,6 @@ import java.util.List;
 public class UnitTestsExtension extends ControllerExtension
 {
     private static final String    CATEGORY_GLOBAL = "Global";
-    private static final String [] VALUE_ACCESS    =
-    {
-        "Getter",
-        "Observer",
-        "Both"
-    };
 
     private final ConsoleLogger    logger;
     private final ControllerHost   host;
@@ -79,9 +73,9 @@ public class UnitTestsExtension extends ControllerExtension
     public void init ()
     {
         final Preferences preferences = this.host.getPreferences ();
-        final SettableEnumValue loggingSetting = preferences.getEnumSetting ("Log all details (fine)", CATEGORY_GLOBAL, BooleanSetting.OPTIONS, BooleanSetting.OPTIONS[1]);
+        final SettableEnumValue loggingSetting = preferences.getEnumSetting ("Log all details (fine)", CATEGORY_GLOBAL, BooleanSetting.OPTIONS, BooleanSetting.OPTIONS[0]);
         loggingSetting.markInterested ();
-        final SettableEnumValue valueAccessSetting = preferences.getEnumSetting ("Test value access", CATEGORY_GLOBAL, VALUE_ACCESS, VALUE_ACCESS[2]);
+        final SettableEnumValue valueAccessSetting = preferences.getEnumSetting ("Test value access", CATEGORY_GLOBAL, TestFramework.VALUE_ACCESS, TestFramework.VALUE_ACCESS[2]);
         valueAccessSetting.markInterested ();
 
         this.tf.setSettings (valueAccessSetting);

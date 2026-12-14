@@ -19,9 +19,7 @@ import com.bitwig.extension.controller.api.SettableEnumValue;
  */
 public abstract class TestModule
 {
-    protected static final int ANSWER_DELAY = 100;
-
-    private final String       moduleName;
+    private final String moduleName;
 
 
     /**
@@ -49,7 +47,7 @@ public abstract class TestModule
         setting.markInterested ();
         final boolean isEnabled = BooleanSetting.isTrue (setting);
         if (isEnabled)
-            tf.beginModuleTest (this.moduleName, setting);
+            tf.beginModuleTest (this.moduleName);
         return isEnabled;
     }
 }

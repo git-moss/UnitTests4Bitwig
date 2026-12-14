@@ -51,11 +51,13 @@ public class SceneModule extends TestModule
             final Scene scene = sceneBank.getScene (i);
             tf.assertNotNull ("Scene " + i + " not created.", scene);
 
-            tf.testBooleanValue ("scene.exists", scene.exists (), Boolean.valueOf (SCENE_VALUES[i].exists));
-            tf.testIntegerValue ("scene.sceneIndex", scene.sceneIndex (), Integer.valueOf (SCENE_VALUES[i].sceneIndex));
-            tf.testStringValue ("scene.name", scene.name (), SCENE_VALUES[i].name);
-            tf.testIntegerValue ("scene.clipCount", scene.clipCount (), Integer.valueOf (SCENE_VALUES[i].clipCount));
-            tf.testColorValue ("scene.color", scene.color (), Double.valueOf (0.0), Double.valueOf (0.6000000238418579), Double.valueOf (0.8509804010391235));
+            final String sceneName = "sceneBank.scene[" + i + "]";
+
+            tf.testBooleanValue (sceneName + ".exists", scene.exists (), Boolean.valueOf (SCENE_VALUES[i].exists));
+            tf.testIntegerValue (sceneName + ".sceneIndex", scene.sceneIndex (), Integer.valueOf (SCENE_VALUES[i].sceneIndex));
+            tf.testStringValue (sceneName + ".name", scene.name (), SCENE_VALUES[i].name);
+            tf.testIntegerValue (sceneName + ".clipCount", scene.clipCount (), Integer.valueOf (SCENE_VALUES[i].clipCount));
+            tf.testColorValue (sceneName + ".color", scene.color (), Double.valueOf (0.0), Double.valueOf (0.6000000238418579), Double.valueOf (0.8509804010391235));
         }
 
         return true;
@@ -64,10 +66,10 @@ public class SceneModule extends TestModule
 
     private static class SceneVals
     {
-        boolean exists;
-        int     sceneIndex;
-        String  name;
-        int     clipCount;
+        final boolean exists;
+        final int     sceneIndex;
+        final String  name;
+        final int     clipCount;
 
 
         SceneVals (final boolean exists, final int sceneIndex, final String name, final int clipCount)

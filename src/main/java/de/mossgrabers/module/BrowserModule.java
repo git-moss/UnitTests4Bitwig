@@ -59,7 +59,7 @@ public class BrowserModule extends TestModule
         final BrowserFilterColumn filterColumn = browser.deviceTypeColumn ();
         tf.assertNotNull ("Filter Column not created.", filterColumn);
 
-        host.scheduleTask (() -> delayedBrowserOpen (tf, cursorDevice), ANSWER_DELAY);
+        host.scheduleTask (() -> delayedBrowserOpen (tf, cursorDevice), TestFramework.ANSWER_DELAY);
 
         tf.testBooleanValue ("browser.exists", browser.exists (), Boolean.TRUE);
         tf.testStringValue ("browser.selectedContentTypeName", browser.selectedContentTypeName (), "Presets");
@@ -75,7 +75,7 @@ public class BrowserModule extends TestModule
 
         tf.testIntegerValue ("browser.selectedContentTypeIndex", browser.selectedContentTypeIndex (), Integer.valueOf (1), Integer.valueOf (0), Integer.valueOf (4), Integer.valueOf (2), Integer.valueOf (0));
 
-        host.scheduleTask (() -> delayedBrowserClose (tf, browser), ANSWER_DELAY);
+        host.scheduleTask (() -> delayedBrowserClose (tf, browser), TestFramework.ANSWER_DELAY);
 
         return true;
     }

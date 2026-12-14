@@ -9,7 +9,7 @@ import com.bitwig.extension.controller.api.SettableEnumValue;
 
 
 /**
- * Logs messages to the Bitwigs script console.
+ * Logs messages to the Bitwig script console.
  *
  * @author J&uuml;rgen Mo&szlig;graber
  */
@@ -79,7 +79,7 @@ public class ConsoleLogger
 
 
     /**
-     * Prints an fine info message.
+     * Prints a fine info message.
      *
      * @param message The message
      * @param padDepth The padding
