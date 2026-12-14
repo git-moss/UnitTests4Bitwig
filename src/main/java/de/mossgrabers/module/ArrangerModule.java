@@ -1,15 +1,15 @@
 // Written by Jürgen Moßgraber - mossgrabers.de
-// (c) 2019-2020
+// (c) 2019-2026
 // Licensed under LGPLv3 - http://www.gnu.org/licenses/lgpl-3.0.txt
 
 package de.mossgrabers.module;
-
-import de.mossgrabers.TestFramework;
 
 import com.bitwig.extension.controller.api.Arranger;
 import com.bitwig.extension.controller.api.ControllerHost;
 import com.bitwig.extension.controller.api.CueMarker;
 import com.bitwig.extension.controller.api.CueMarkerBank;
+
+import de.mossgrabers.TestFramework;
 
 
 /**
@@ -19,6 +19,9 @@ import com.bitwig.extension.controller.api.CueMarkerBank;
  */
 public class ArrangerModule extends TestModule
 {
+    private static final Double MARKER_COLOR = Double.valueOf (0.8980392813682556);
+
+
     /**
      * Constructor.
      */
@@ -55,7 +58,7 @@ public class ArrangerModule extends TestModule
 
         tf.testBooleanValue ("arranger.markers[0].exists", firstMarker.exists (), Boolean.TRUE);
         tf.testStringValue ("arranger.markers[0].name", firstMarker.name (), "My Mark");
-        tf.testColorValue ("arranger.markers[0].color", firstMarker.getColor (), Double.valueOf (0.8999999761581421), Double.valueOf (0.8999999761581421), Double.valueOf (0));
+        tf.testColorValue ("arranger.markers[0].color", firstMarker.getColor (), MARKER_COLOR, MARKER_COLOR, Double.valueOf (0));
 
         tf.testBooleanValue ("arranger.markers[1].exists", secondMarker.exists (), Boolean.FALSE);
         tf.testStringValue ("arranger.markers[1].name", secondMarker.name (), "");

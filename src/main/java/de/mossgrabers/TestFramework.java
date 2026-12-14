@@ -1,10 +1,15 @@
 // Written by Jürgen Moßgraber - mossgrabers.de
-// (c) 2019-2020
+// (c) 2019-2026
 // Licensed under LGPLv3 - http://www.gnu.org/licenses/lgpl-3.0.txt
 
 package de.mossgrabers;
 
-import de.mossgrabers.module.BrowserModule;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.LinkedList;
+import java.util.Set;
 
 import com.bitwig.extension.controller.api.BooleanValue;
 import com.bitwig.extension.controller.api.ColorValue;
@@ -26,12 +31,7 @@ import com.bitwig.extension.controller.api.StringValue;
 import com.bitwig.extension.controller.api.TimeSignatureValue;
 import com.bitwig.extension.controller.api.Value;
 
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.HashSet;
-import java.util.LinkedList;
-import java.util.Set;
+import de.mossgrabers.module.BrowserModule;
 
 
 /**
@@ -55,7 +55,7 @@ public class TestFramework
 
     ConsoleLogger                                       logger;
 
-    private ControllerHost                              host;
+    private final ControllerHost                        host;
     private final LinkedList<Runnable>                  scheduler          = new LinkedList<> ();
     private SettableEnumValue                           valueAccessSetting;
 
@@ -92,7 +92,7 @@ public class TestFramework
      */
     public void beginModuleTest (final String moduleName, final SettableEnumValue setting)
     {
-        this.host.scheduleTask ( () -> this.scheduleFunction (new ModuleSection (moduleName)), ANSWER_DELAY);
+        this.host.scheduleTask (() -> this.scheduleFunction (new ModuleSection (moduleName)), ANSWER_DELAY);
     }
 
 
@@ -109,7 +109,7 @@ public class TestFramework
     public void testTimeSignature (final String propertyName, final TimeSignatureValue property, final String defaultValue, final String minValue, final String maxValue, final String testValue)
     {
         final PropertyTestValues<TimeSignatureValue, String> propertyObject = this.enableTimeSignatureValue (propertyName, property, defaultValue, minValue, maxValue, testValue);
-        this.host.scheduleTask ( () -> this.delayedTestValue (propertyObject, "4/4"), ANSWER_DELAY);
+        this.host.scheduleTask (() -> this.delayedTestValue (propertyObject, "4/4"), ANSWER_DELAY);
     }
 
 
@@ -145,8 +145,8 @@ public class TestFramework
     public void testSettableBeatTimeValue (final String propertyName, final SettableBeatTimeValue property, final Double defaultValue, final Double minValue, final Double maxValue, final Double testValue, final String expectedFormattedBeatTime)
     {
         final PropertyTestValues<SettableBeatTimeValue, Double> propertyObject = this.enableSettableBeatTimeValue (propertyName, property, defaultValue, minValue, maxValue, testValue);
-        this.host.scheduleTask ( () -> this.delayedTestValue (propertyObject, Double.valueOf (0.0)), ANSWER_DELAY);
-        this.host.scheduleTask ( () -> this.delayedTestFormattedBeatTime (propertyObject, expectedFormattedBeatTime), ANSWER_DELAY);
+        this.host.scheduleTask (() -> this.delayedTestValue (propertyObject, Double.valueOf (0.0)), ANSWER_DELAY);
+        this.host.scheduleTask (() -> this.delayedTestFormattedBeatTime (propertyObject, expectedFormattedBeatTime), ANSWER_DELAY);
     }
 
 
@@ -200,7 +200,7 @@ public class TestFramework
     public void testBooleanValue (final String propertyName, final BooleanValue property, final Boolean defaultValue)
     {
         final PropertyTestValues<BooleanValue, Boolean> propertyObject = this.enableBooleanValue (propertyName, property, defaultValue, null, null, null);
-        this.host.scheduleTask ( () -> this.delayedTestBooleanValue (propertyObject), ANSWER_DELAY);
+        this.host.scheduleTask (() -> this.delayedTestBooleanValue (propertyObject), ANSWER_DELAY);
     }
 
 
@@ -228,7 +228,7 @@ public class TestFramework
     public void testSettableBooleanValue (final String propertyName, final SettableBooleanValue property, final Boolean defaultValue, final Boolean minValue, final Boolean maxValue)
     {
         final PropertyTestValues<BooleanValue, Boolean> propertyObject = this.enableBooleanValue (propertyName, property, defaultValue, minValue == null ? Boolean.FALSE : minValue, maxValue == null ? Boolean.TRUE : maxValue, null);
-        this.host.scheduleTask ( () -> this.delayedTestBooleanValue (propertyObject), ANSWER_DELAY);
+        this.host.scheduleTask (() -> this.delayedTestBooleanValue (propertyObject), ANSWER_DELAY);
     }
 
 
@@ -255,7 +255,7 @@ public class TestFramework
     public void testStringValue (final String propertyName, final StringValue property, final Set<String> defaultValues)
     {
         final PropertyTestValues<StringValue, String> propertyObject = this.enableStringValue (propertyName, property, defaultValues);
-        this.host.scheduleTask ( () -> this.delayedTestValue (propertyObject, ""), ANSWER_DELAY);
+        this.host.scheduleTask (() -> this.delayedTestValue (propertyObject, ""), ANSWER_DELAY);
     }
 
 
@@ -272,7 +272,7 @@ public class TestFramework
     public void testStringValue (final String propertyName, final StringValue property, final String defaultValue, final String minValue, final String maxValue, final String testValue)
     {
         final PropertyTestValues<StringValue, String> propertyObject = this.enableStringValue (propertyName, property, Collections.singleton (defaultValue), minValue, maxValue, testValue);
-        this.host.scheduleTask ( () -> this.delayedTestValue (propertyObject, ""), ANSWER_DELAY);
+        this.host.scheduleTask (() -> this.delayedTestValue (propertyObject, ""), ANSWER_DELAY);
     }
 
 
@@ -286,7 +286,7 @@ public class TestFramework
     public void testStringArrayValue (final String propertyName, final StringArrayValue property, final String [] defaultValue)
     {
         final PropertyTestValues<StringArrayValue, String []> propertyObject = this.enableStringArrayValue (propertyName, property, defaultValue, null, null, null);
-        this.host.scheduleTask ( () -> this.delayedTestValue (propertyObject, null), ANSWER_DELAY);
+        this.host.scheduleTask (() -> this.delayedTestValue (propertyObject, null), ANSWER_DELAY);
     }
 
 
@@ -303,7 +303,7 @@ public class TestFramework
         for (final String enumValue: enumValues)
         {
             final PropertyTestValues<SettableEnumValue, String> propertyObject = this.enableSettableEnumValue (propertyName, property, defaultValue, enumValue);
-            this.host.scheduleTask ( () -> this.delayedTestValue (propertyObject, defaultValue), ANSWER_DELAY);
+            this.host.scheduleTask (() -> this.delayedTestValue (propertyObject, defaultValue), ANSWER_DELAY);
         }
     }
 
@@ -318,7 +318,7 @@ public class TestFramework
     public void testIntegerValue (final String propertyName, final IntegerValue property, final Integer defaultValue)
     {
         final PropertyTestValues<IntegerValue, Integer> propertyObject = this.enableIntegerValue (propertyName, property, defaultValue, null, null, null);
-        this.host.scheduleTask ( () -> this.delayedTestValue (propertyObject, Integer.valueOf (-1)), ANSWER_DELAY);
+        this.host.scheduleTask (() -> this.delayedTestValue (propertyObject, Integer.valueOf (-1)), ANSWER_DELAY);
     }
 
 
@@ -352,7 +352,7 @@ public class TestFramework
     public void testIntegerValue (final String propertyName, final IntegerValue property, final Integer defaultValue, final Integer minValue, final Integer maxValue, final Integer testValue, final Integer offValue)
     {
         final PropertyTestValues<IntegerValue, Integer> propertyObject = this.enableIntegerValue (propertyName, property, defaultValue, minValue, maxValue, testValue);
-        this.host.scheduleTask ( () -> this.delayedTestValue (propertyObject, offValue), ANSWER_DELAY);
+        this.host.scheduleTask (() -> this.delayedTestValue (propertyObject, offValue), ANSWER_DELAY);
     }
 
 
@@ -369,7 +369,7 @@ public class TestFramework
     public void testDoubleValue (final String propertyName, final DoubleValue property, final Double defaultValue, final Double minValue, final Double maxValue, final Double testValue)
     {
         final PropertyTestValues<DoubleValue, Double> propertyObject = this.enableDoubleValue (propertyName, property, defaultValue, minValue, maxValue, testValue);
-        this.host.scheduleTask ( () -> this.delayedTestValue (propertyObject, Double.valueOf (0.0)), ANSWER_DELAY);
+        this.host.scheduleTask (() -> this.delayedTestValue (propertyObject, Double.valueOf (0.0)), ANSWER_DELAY);
     }
 
 
@@ -403,7 +403,7 @@ public class TestFramework
     public void testSettableRangedValue (final String propertyName, final SettableRangedValue property, final Double defaultValue, final Double minValue, final Double maxValue, final Double testValue, final String defaultDisplayValue)
     {
         final PropertyTestValues<RangedValue, Double> propertyObject = this.enableRangedValue (propertyName, property, defaultValue, minValue, maxValue, testValue);
-        this.host.scheduleTask ( () -> this.delayedTestValue (propertyObject, Double.valueOf (0.0)), ANSWER_DELAY);
+        this.host.scheduleTask (() -> this.delayedTestValue (propertyObject, Double.valueOf (0.0)), ANSWER_DELAY);
         if (defaultDisplayValue != null)
             this.testStringValue (propertyName + ".displayedValue", property.displayedValue (), defaultDisplayValue);
     }
@@ -433,7 +433,7 @@ public class TestFramework
     public void testRangedValue (final String propertyName, final RangedValue property, final Double defaultValue, final String defaultDisplayValue)
     {
         final PropertyTestValues<RangedValue, Double> propertyObject = this.enableRangedValue (propertyName, property, defaultValue, null, null, null);
-        this.host.scheduleTask ( () -> this.delayedTestValue (propertyObject, Double.valueOf (0.0)), ANSWER_DELAY);
+        this.host.scheduleTask (() -> this.delayedTestValue (propertyObject, Double.valueOf (0.0)), ANSWER_DELAY);
         if (defaultDisplayValue != null)
             this.testStringValue (propertyName + ".displayedValue", property.displayedValue (), defaultDisplayValue);
     }
@@ -470,7 +470,7 @@ public class TestFramework
     public void testEnumValue (final String propertyName, final EnumValue property, final Set<String> defaultValues, final String minValue, final String maxValue, final String testValue)
     {
         final PropertyTestValues<EnumValue, String> propertyObject = this.enableEnumValue (propertyName, property, defaultValues, minValue, maxValue, testValue);
-        this.host.scheduleTask ( () -> this.delayedTestValue (propertyObject, minValue), ANSWER_DELAY);
+        this.host.scheduleTask (() -> this.delayedTestValue (propertyObject, minValue), ANSWER_DELAY);
     }
 
 
@@ -491,7 +491,7 @@ public class TestFramework
             greenValue,
             blueValue
         });
-        this.host.scheduleTask ( () -> this.delayedTestColorValue (propertyObject), ANSWER_DELAY);
+        this.host.scheduleTask (() -> this.delayedTestColorValue (propertyObject), ANSWER_DELAY);
     }
 
 
@@ -510,9 +510,9 @@ public class TestFramework
 
         final Double [] defaultValue = defaultValues.iterator ().next ();
 
-        this.scheduleFunction ( () -> this.assertEquals ("Red", defaultValue[0], Double.valueOf (valueRed)));
-        this.scheduleFunction ( () -> this.assertEquals ("Green", defaultValue[1], Double.valueOf (valueGreen)));
-        this.scheduleFunction ( () -> this.assertEquals ("Blue", defaultValue[2], Double.valueOf (valueBlue)));
+        this.scheduleFunction (() -> this.assertEquals ("Red", defaultValue[0], Double.valueOf (valueRed)));
+        this.scheduleFunction (() -> this.assertEquals ("Green", defaultValue[1], Double.valueOf (valueGreen)));
+        this.scheduleFunction (() -> this.assertEquals ("Blue", defaultValue[2], Double.valueOf (valueBlue)));
     }
 
 
@@ -524,7 +524,7 @@ public class TestFramework
         if (minValue == null)
         {
             this.delayedTestValueDefaultValue (propertyObject);
-            this.scheduleFunction ( () -> this.logger.fine ("Value is readonly. Done.", 2));
+            this.scheduleFunction (() -> this.logger.fine ("Value is readonly. Done.", 2));
             return;
         }
 
@@ -535,13 +535,13 @@ public class TestFramework
         // Don't toggle if not possible
         if (minValue.equals (propertyObject.getMaxValue ()))
         {
-            this.scheduleFunction ( () -> this.logger.fine ("Value can't be toggled. Done.", 2));
+            this.scheduleFunction (() -> this.logger.fine ("Value can't be toggled. Done.", 2));
             return;
         }
 
         // Test if toggling a boolean value works
         this.scheduleFunction (property::toggle);
-        this.scheduleFunction ( () -> this.assertEqualsValue ("Toggled", Boolean.valueOf (!value.booleanValue ()), propertyObject));
+        this.scheduleFunction (() -> this.assertEqualsValue ("Toggled", Boolean.valueOf (!value.booleanValue ()), propertyObject));
 
         this.delayedTestValueMinMaxValues (propertyObject);
         this.delayedResetValue (property, value);
@@ -551,12 +551,12 @@ public class TestFramework
         // Test if toggling a boolean value works
         this.scheduleFunction (property::toggle);
         // false is retrieved from getter when off
-        this.scheduleFunction ( () -> this.assertOffEqualsValue ("(Off) Toggled", Boolean.FALSE, propertyObject));
+        this.scheduleFunction (() -> this.assertOffEqualsValue ("(Off) Toggled", Boolean.FALSE, propertyObject));
 
         this.delayedEnableValueUpdates (property);
 
         // Now the value update must fire again!
-        this.scheduleFunction ( () -> this.assertEqualsValue ("(On) Toggled", Boolean.valueOf (!value.booleanValue ()), propertyObject));
+        this.scheduleFunction (() -> this.assertEqualsValue ("(On) Toggled", Boolean.valueOf (!value.booleanValue ()), propertyObject));
 
         this.delayedResetValue (property, value);
     }
@@ -568,7 +568,7 @@ public class TestFramework
         if (isSettable (property))
         {
             this.delayedTestValueDefaultValue (propertyObject);
-            this.scheduleFunction ( () -> this.logger.fine ("Value is readonly. Done.", 2));
+            this.scheduleFunction (() -> this.logger.fine ("Value is readonly. Done.", 2));
             return;
         }
 
@@ -579,16 +579,16 @@ public class TestFramework
 
         // Test setting to a test value
         final T testValue = propertyObject.getTestValue ();
-        this.scheduleFunction ( () -> this.setPropertyValue (property, testValue));
-        this.scheduleFunction ( () -> this.assertEqualsValue ("Test", testValue, propertyObject));
+        this.scheduleFunction (() -> this.setPropertyValue (property, testValue));
+        this.scheduleFunction (() -> this.assertEqualsValue ("Test", testValue, propertyObject));
 
         this.delayedTestValueMinMaxValues (propertyObject);
         this.delayedResetValue (property, value);
         this.delayedDisableValueUpdates (property);
 
         // Test again, but now value must not update
-        this.scheduleFunction ( () -> this.setPropertyValue (property, testValue));
-        this.scheduleFunction ( () -> this.assertOffEqualsValue ("(Off) Test", expectedDisabledValue, propertyObject));
+        this.scheduleFunction (() -> this.setPropertyValue (property, testValue));
+        this.scheduleFunction (() -> this.assertOffEqualsValue ("(Off) Test", expectedDisabledValue, propertyObject));
 
         this.delayedEnableValueUpdates (property);
 
@@ -596,8 +596,8 @@ public class TestFramework
         if (!propertyObject.getMinValue ().equals (propertyObject.getMaxValue ()))
         {
             // Now the value update must fire!
-            this.scheduleFunction ( () -> this.setPropertyValue (property, testValue));
-            this.scheduleFunction ( () -> this.assertEqualsValue ("(On) Test", testValue, propertyObject));
+            this.scheduleFunction (() -> this.setPropertyValue (property, testValue));
+            this.scheduleFunction (() -> this.assertEqualsValue ("(On) Test", testValue, propertyObject));
         }
 
         this.delayedResetValue (property, value);
@@ -607,7 +607,7 @@ public class TestFramework
     private <V extends Value<?>, T> void delayedTestValueDefaultValue (final PropertyTestValues<V, T> propertyObject)
     {
         this.logPropertyName (propertyObject);
-        this.scheduleFunction ( () -> this.assertEquals ("Default", propertyObject.getDefaultValues (), propertyObject.getObserved ()));
+        this.scheduleFunction (() -> this.assertEquals ("Default", propertyObject.getDefaultValues (), propertyObject.getObserved ()));
     }
 
 
@@ -618,14 +618,14 @@ public class TestFramework
 
         // Test if the expected default value ist set
         final Object value = this.getPropertyValue (propertyObject.getProperty ());
-        this.scheduleFunction ( () -> this.assertEquals ("Default", propertyObject.getDefaultValues (), value));
+        this.scheduleFunction (() -> this.assertEquals ("Default", propertyObject.getDefaultValues (), value));
         return (T) value;
     }
 
 
     private <V extends Value<?>, T> void logPropertyName (final PropertyTestValues<V, T> propertyObject)
     {
-        this.scheduleFunction ( () -> this.logger.info ("Test property " + propertyObject.getName (), 1));
+        this.scheduleFunction (() -> this.logger.info ("Test property " + propertyObject.getName (), 1));
     }
 
 
@@ -634,19 +634,19 @@ public class TestFramework
         final V property = propertyObject.getProperty ();
 
         // Test setting to a 'minimum' value
-        this.scheduleFunction ( () -> this.setPropertyValue (property, propertyObject.getMinValue ()));
+        this.scheduleFunction (() -> this.setPropertyValue (property, propertyObject.getMinValue ()));
 
-        this.scheduleFunction ( () -> this.assertEqualsValue ("Min", propertyObject.getMinValue (), propertyObject));
+        this.scheduleFunction (() -> this.assertEqualsValue ("Min", propertyObject.getMinValue (), propertyObject));
 
         // Test setting to a 'maximum' value
-        this.scheduleFunction ( () -> this.setPropertyValue (property, propertyObject.getMaxValue ()));
-        this.scheduleFunction ( () -> this.assertEqualsValue ("Max", propertyObject.getMaxValue (), propertyObject));
+        this.scheduleFunction (() -> this.setPropertyValue (property, propertyObject.getMaxValue ()));
+        this.scheduleFunction (() -> this.assertEqualsValue ("Max", propertyObject.getMaxValue (), propertyObject));
     }
 
 
     private void delayedTestFormattedBeatTime (final PropertyTestValues<SettableBeatTimeValue, Double> propertyObject, final String expectedFormattedBeatTime)
     {
-        this.scheduleFunction ( () -> this.assertEquals (propertyObject.getName () + ".getFormatted", expectedFormattedBeatTime, propertyObject.getProperty ().getFormatted ()));
+        this.scheduleFunction (() -> this.assertEquals (propertyObject.getName () + ".getFormatted", expectedFormattedBeatTime, propertyObject.getProperty ().getFormatted ()));
     }
 
 
@@ -664,8 +664,8 @@ public class TestFramework
 
     private void delayedResetValue (final Value<?> property, final Object value)
     {
-        this.scheduleFunction ( () -> this.logger.fine ("Resetting value to " + value.toString () + ".", 2));
-        this.scheduleFunction ( () -> this.setPropertyValue (property, value));
+        this.scheduleFunction (() -> this.logger.fine ("Resetting value to " + value.toString () + ".", 2));
+        this.scheduleFunction (() -> this.setPropertyValue (property, value));
     }
 
 
@@ -702,7 +702,7 @@ public class TestFramework
         if (this.testObserver ())
         {
             this.logger.fine (OBSERVING_PROPERTY + propertyName, 1);
-            property.addValueObserver ( (red, green, blue) -> propertyObject.setObserved (new Double []
+            property.addValueObserver ((red, green, blue) -> propertyObject.setObserved (new Double []
             {
                 Double.valueOf (red),
                 Double.valueOf (green),
@@ -871,9 +871,8 @@ public class TestFramework
         }
 
         // Compare string array
-        if (expectedValue instanceof String [])
+        if (expectedValue instanceof final String [] ev)
         {
-            final String [] ev = (String []) expectedValue;
             boolean isEqual = false;
             if (actualValue != null)
             {
@@ -893,9 +892,9 @@ public class TestFramework
             return;
         }
 
-        if (expectedValue instanceof Double)
+        if (expectedValue instanceof final Double ev)
         {
-            final boolean isEqual = ((Double) expectedValue).doubleValue () - ((Number) actualValue).doubleValue () < 0.00001;
+            final boolean isEqual = Math.abs (ev.doubleValue () - ((Number) actualValue).doubleValue ()) < 0.00001;
             this.printEqualsMessage (name, isEqual, expectedValue, actualValue, 2);
             return;
         }

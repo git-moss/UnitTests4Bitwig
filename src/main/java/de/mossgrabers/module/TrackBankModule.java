@@ -1,10 +1,10 @@
 // Written by Jürgen Moßgraber - mossgrabers.de
-// (c) 2019-2020
+// (c) 2019-2026
 // Licensed under LGPLv3 - http://www.gnu.org/licenses/lgpl-3.0.txt
 
 package de.mossgrabers.module;
 
-import de.mossgrabers.TestFramework;
+import java.util.Collections;
 
 import com.bitwig.extension.controller.api.ClipLauncherSlot;
 import com.bitwig.extension.controller.api.ClipLauncherSlotBank;
@@ -14,7 +14,7 @@ import com.bitwig.extension.controller.api.SendBank;
 import com.bitwig.extension.controller.api.Track;
 import com.bitwig.extension.controller.api.TrackBank;
 
-import java.util.Collections;
+import de.mossgrabers.TestFramework;
 
 
 /**
@@ -83,7 +83,8 @@ public class TrackBankModule extends TestModule
             tf.testStringValue (trackName + ".trackType", track.trackType (), i == 0 ? "Instrument" : "Audio");
             tf.testIntegerValue (trackName + ".position", track.position (), Integer.valueOf (i));
             tf.testBooleanValue (trackName + ".isGroup", track.isGroup (), Boolean.FALSE);
-            tf.testBooleanValue (trackName + ".isGroupExpanded", track.isGroupExpanded (), Boolean.FALSE);
+            tf.testBooleanValue (trackName + ".isGroupExpandedInArranger", track.isGroupExpandedInArranger (), Boolean.FALSE);
+            tf.testBooleanValue (trackName + ".isGroupExpandedInMixer", track.isGroupExpandedInMixer (), Boolean.FALSE);
             tf.testBooleanValue (trackName + ".arm", track.arm (), Boolean.valueOf (i == 0));
             tf.testBooleanValue (trackName + ".monitor", track.isMonitoring (), Boolean.valueOf (i == 0));
             tf.testEnumValue (trackName + ".monitorMode", track.monitorMode (), Collections.singleton ("AUTO"), "AUTO", "ON", "AUTO");

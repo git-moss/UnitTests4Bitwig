@@ -1,16 +1,16 @@
 // Written by Jürgen Moßgraber - mossgrabers.de
-// (c) 2019-2020
+// (c) 2019-2026
 // Licensed under LGPLv3 - http://www.gnu.org/licenses/lgpl-3.0.txt
 
 package de.mossgrabers.module;
 
-import de.mossgrabers.TestFramework;
+import java.util.Set;
 
 import com.bitwig.extension.controller.api.ControllerHost;
 import com.bitwig.extension.controller.api.TimeSignatureValue;
 import com.bitwig.extension.controller.api.Transport;
 
-import java.util.Set;
+import de.mossgrabers.TestFramework;
 
 
 /**
@@ -63,7 +63,6 @@ public class TransportModule extends TestModule
         tf.testSettableBooleanValue ("transport.isClipLauncherOverdubEnabled", transport.isClipLauncherOverdubEnabled ());
         tf.testEnumValue ("transport.automationWriteMode", transport.automationWriteMode (), AUTOMATION_WRITE_MODE, "latch", "touch", "write");
         tf.testSettableBooleanValue ("transport.isArrangerAutomationWriteEnabled", transport.isArrangerAutomationWriteEnabled ());
-        tf.testSettableBooleanValue ("transport.isClipLauncherAutomationWriteEnabled", transport.isClipLauncherAutomationWriteEnabled ());
         tf.testBooleanValue ("transport.isAutomationOverrideActive", transport.isAutomationOverrideActive ());
         tf.testSettableBooleanValue ("transport.isArrangerLoopEnabled", transport.isArrangerLoopEnabled ());
         tf.testSettableBooleanValue ("transport.isPunchInEnabled", transport.isPunchInEnabled ());

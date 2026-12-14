@@ -24,7 +24,7 @@
 		<dependency>
 			<groupId>com.bitwig</groupId>
 			<artifactId>extension-api</artifactId>
-			<version>18</version>
+			<version>26</version>
 		</dependency>
 	</dependencies>
 
@@ -36,8 +36,8 @@
 				<version>3.8.1</version>
 				<configuration>
 					<fork>true</fork>
-					<source>17</source>
-					<target>17</target>
+					<source>21</source>
+					<target>21</target>
 					<encoding>UTF-8</encoding>
 				</configuration>
 			</plugin>

@@ -1,5 +1,5 @@
 // Written by Jürgen Moßgraber - mossgrabers.de
-// (c) 2019-2020
+// (c) 2019-2026
 // Licensed under LGPLv3 - http://www.gnu.org/licenses/lgpl-3.0.txt
 
 package de.mossgrabers;
@@ -15,12 +15,12 @@ import com.bitwig.extension.controller.api.SettableEnumValue;
  */
 public class ConsoleLogger
 {
-    private static final String SEPARATOR_LINE = "----------------------------------------------------------------------";
-    private static final String PAD1           = "  - ";
-    private static final String PAD2           = "      * ";
+    private static final String  SEPARATOR_LINE = "----------------------------------------------------------------------";
+    private static final String  PAD1           = "  - ";
+    private static final String  PAD2           = "      * ";
 
-    private ControllerHost      host;
-    private SettableEnumValue   loggingSetting;
+    private final ControllerHost host;
+    private SettableEnumValue    loggingSetting;
 
 
     /**
@@ -45,7 +45,7 @@ public class ConsoleLogger
 
     /**
      * Prints a separator line.
-     * 
+     *
      * @param header The header text
      */
     public void header (final String header)

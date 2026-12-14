@@ -1,5 +1,5 @@
 // Written by Jürgen Moßgraber - mossgrabers.de
-// (c) 2019-2020
+// (c) 2019-2026
 // Licensed under LGPLv3 - http://www.gnu.org/licenses/lgpl-3.0.txt
 
 package de.mossgrabers.module;
@@ -59,7 +59,7 @@ public class BrowserModule extends TestModule
         final BrowserFilterColumn filterColumn = browser.deviceTypeColumn ();
         tf.assertNotNull ("Filter Column not created.", filterColumn);
 
-        host.scheduleTask ( () -> delayedBrowserOpen (tf, cursorDevice), ANSWER_DELAY);
+        host.scheduleTask (() -> delayedBrowserOpen (tf, cursorDevice), ANSWER_DELAY);
 
         tf.testBooleanValue ("browser.exists", browser.exists (), Boolean.TRUE);
         tf.testStringValue ("browser.selectedContentTypeName", browser.selectedContentTypeName (), "Presets");
@@ -75,7 +75,7 @@ public class BrowserModule extends TestModule
 
         tf.testIntegerValue ("browser.selectedContentTypeIndex", browser.selectedContentTypeIndex (), Integer.valueOf (1), Integer.valueOf (0), Integer.valueOf (4), Integer.valueOf (2), Integer.valueOf (0));
 
-        host.scheduleTask ( () -> delayedBrowserClose (tf, browser), ANSWER_DELAY);
+        host.scheduleTask (() -> delayedBrowserClose (tf, browser), ANSWER_DELAY);
 
         return true;
     }
@@ -98,7 +98,7 @@ public class BrowserModule extends TestModule
      */
     public static class BrowserStarter implements Runnable
     {
-        private CursorDevice cursorDevice;
+        private final CursorDevice cursorDevice;
 
 
         /**

@@ -1,5 +1,5 @@
 // Written by Jürgen Moßgraber - mossgrabers.de
-// (c) 2019-2020
+// (c) 2019-2026
 // Licensed under LGPLv3 - http://www.gnu.org/licenses/lgpl-3.0.txt
 
 package de.mossgrabers.module;
@@ -68,7 +68,7 @@ public class CursorClipModule extends TestModule
         tf.assertNotNull ("TrackBank not created.", trackBank);
 
         // Make sure that the first slot is selected for testing
-        tf.scheduleFunction ( () -> {
+        tf.scheduleFunction (() -> {
             final Track track = trackBank.getItemAt (0);
             track.selectInEditor ();
             track.selectInMixer ();

@@ -1,5 +1,5 @@
 // Written by Jürgen Moßgraber - mossgrabers.de
-// (c) 2019-2020
+// (c) 2019-2026
 // Licensed under LGPLv3 - http://www.gnu.org/licenses/lgpl-3.0.txt
 
 package de.mossgrabers;
@@ -35,7 +35,7 @@ public class UnitTestsExtensionDefinition extends ControllerExtensionDefinition
     @Override
     public String getVersion ()
     {
-        return "18";
+        return "26";
     }
 
 
@@ -75,7 +75,7 @@ public class UnitTestsExtensionDefinition extends ControllerExtensionDefinition
     @Override
     public int getRequiredAPIVersion ()
     {
-        return 18;
+        return 26;
     }
 
 
