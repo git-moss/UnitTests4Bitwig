@@ -7,6 +7,7 @@ package de.mossgrabers.module;
 import java.util.Set;
 
 import com.bitwig.extension.controller.api.ControllerHost;
+import com.bitwig.extension.controller.api.SettableRangedValue;
 import com.bitwig.extension.controller.api.TimeSignatureValue;
 import com.bitwig.extension.controller.api.Transport;
 
@@ -33,6 +34,47 @@ public class TransportModule extends TestModule
         "1/16"
     };
 
+    private static final String []   ROOT_KEYS                  =
+    {
+        "C",
+        "C♯ / D♭",
+        "D",
+        "D♯ / E♭",
+        "E",
+        "F",
+        "F♯ / G♭",
+        "G",
+        "G♯ / A♭",
+        "A",
+        "A♯ / B♭",
+        "B"
+    };
+    private static final String []   SCALES                     =
+    {
+        "Major",
+        "Minor",
+        "Dorian",
+        "Phrygian",
+        "Lydian",
+        "Mixolydian",
+        "Locrian",
+        "Harmonic Major",
+        "Harmonic Minor",
+        "Overtone Scale",
+        "Jazz Minor",
+        "Blues Major",
+        "Blues Minor",
+        "Double Harmonic Major",
+        "Double Harmonic Minor",
+        "Whole Tone",
+        "Half-diminished",
+        "Diminished WH",
+        "Diminished HW",
+        "Major Pentatonic",
+        "Minor Pentatonic",
+        "Major Triad",
+        "Minor Triad"
+    };
     private static final Set<String> AUTOMATION_WRITE_MODE      = Set.of ("latch", "touch", "write");
     private static final Set<String> LAUNCHER_POST_REC_ACTIONS  = Set.of ("off", "play_recorded", "record_next_free_slot", "stop", "return_to_arrangement", "return_to_previous_clip", "play_random");
     private static final Set<String> PRE_ROLL                   = Set.of ("none", "one_bar", "two_bars", "four_bars");
@@ -78,6 +120,11 @@ public class TransportModule extends TestModule
         // The play position was moved by playing in the isPlaying test, therefore reset it first
         host.scheduleTask (() -> tf.scheduleFunction (() -> transport.getPosition ().set (0.0)), TestFramework.ANSWER_DELAY);
         tf.testSettableBeatTimeValue ("transport.getPosition", transport.getPosition (), Double.valueOf (0.0), Double.valueOf (0.0), Double.valueOf (1.0), Double.valueOf (10.0), "001:01:01:00");
+        // API 10
+        tf.testDoubleValue ("transport.playPosition", transport.playPosition (), Double.valueOf (0.0), null, null, null);
+        tf.testDoubleValue ("transport.playPositionInSeconds", transport.playPositionInSeconds (), Double.valueOf (0.0), null, null, null);
+        tf.testSettableBeatTimeValue ("transport.playStartPosition", transport.playStartPosition (), Double.valueOf (0.0), Double.valueOf (0.0), Double.valueOf (4.0), Double.valueOf (2.0), "001:01:01:00");
+        tf.testDoubleValue ("transport.playStartPositionInSeconds", transport.playStartPositionInSeconds (), Double.valueOf (0.0), Double.valueOf (0.0), Double.valueOf (2.0), Double.valueOf (1.0));
         tf.testSettableBeatTimeValue ("transport.getInPosition", transport.getInPosition (), Double.valueOf (0.0), Double.valueOf (0.0), Double.valueOf (1.0), Double.valueOf (10.0), "001:01:01:00");
         tf.testSettableBeatTimeValue ("transport.getOutPosition", transport.getOutPosition (), Double.valueOf (4.0), Double.valueOf (1.0), Double.valueOf (2.0), Double.valueOf (10.0), "002:01:01:00");
 
@@ -101,6 +148,22 @@ public class TransportModule extends TestModule
         // API 14
         tf.testSettableBooleanValue ("transport.isFillModeActive", transport.isFillModeActive ());
 
+        // API 26
+        tf.testBooleanValue ("transport.isLauncherActive", transport.isLauncherActive (), Boolean.FALSE);
+        // The discrete values are normalized to the range of [0..1], e.g. D is 2 / 11
+        tf.testParameter ("transport.rootKey", transport.rootKey (), Double.valueOf (0.0), Double.valueOf (0.0), Double.valueOf (1.0), Double.valueOf (2.0 / 11.0), "C", "Root Key");
+        tf.testParameter ("transport.scale", transport.scale (), Double.valueOf (0.0), Double.valueOf (0.0), Double.valueOf (1.0), Double.valueOf (1.0 / 22.0), "Major", "Scale");
+        // API 20 and 23
+        testDiscreteValues (tf, "transport.rootKey", transport.rootKey ().value (), ROOT_KEYS);
+        testDiscreteValues (tf, "transport.scale", transport.scale ().value (), SCALES);
+
         return true;
+    }
+
+
+    private static void testDiscreteValues (final TestFramework tf, final String propertyName, final SettableRangedValue value, final String [] names)
+    {
+        tf.testIntegerValue (propertyName + ".discreteValueCount", value.discreteValueCount (), Integer.valueOf (names.length));
+        tf.testStringArrayValue (propertyName + ".discreteValueNames", value.discreteValueNames (), names);
     }
 }

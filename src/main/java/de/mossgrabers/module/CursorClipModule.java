@@ -93,14 +93,16 @@ public class CursorClipModule extends TestModule
             clip.scrollToKey (36);
         });
 
+        tf.testBooleanValue ("clip.exists", clip.exists (), Boolean.TRUE);
         tf.testBooleanValue ("clip.canScrollKeysUp", clip.canScrollKeysUp (), Boolean.TRUE);
         tf.testBooleanValue ("clip.canScrollKeysDown", clip.canScrollKeysDown (), Boolean.TRUE);
         tf.testBooleanValue ("clip.canScrollStepsBackwards", clip.canScrollStepsBackwards (), Boolean.FALSE);
         tf.testBooleanValue ("clip.canScrollStepsForwards", clip.canScrollStepsForwards (), Boolean.TRUE);
-        tf.testIntegerValue ("clip.playingStep ()", clip.playingStep (), Integer.valueOf (-1));
+        tf.testIntegerValue ("clip.playingStep", clip.playingStep (), Integer.valueOf (-1));
         tf.testSettableBooleanValue ("clip.getShuffle", clip.getShuffle (), Boolean.FALSE, null, null);
         tf.testSettableRangedValue ("clip.getAccent", clip.getAccent (), Double.valueOf (0.5), Double.valueOf (0.0), Double.valueOf (1.0), Double.valueOf (0.6), "0.00 %");
         tf.testSettableBeatTimeValue ("clip.getPlayStart", clip.getPlayStart (), Double.valueOf (0.0), Double.valueOf (0.0), Double.valueOf (1.0), Double.valueOf (1.0), "001:01:01:00");
+        // While the clip loops, the play stop is the end of the loop and can't be moved
         tf.testSettableBeatTimeValue ("clip.getPlayStop", clip.getPlayStop (), Double.valueOf (4.0), Double.valueOf (4.0), Double.valueOf (4.0), Double.valueOf (4.0), "002:01:01:00");
         tf.testSettableBooleanValue ("clip.isLoopEnabled", clip.isLoopEnabled (), Boolean.TRUE, null, null);
         tf.testSettableBeatTimeValue ("clip.getLoopStart", clip.getLoopStart (), Double.valueOf (0.0), Double.valueOf (0.0), Double.valueOf (1.0), Double.valueOf (10.0), "001:01:01:00");
@@ -114,6 +116,23 @@ public class CursorClipModule extends TestModule
 
         // API 9 / available values did change with API 18
         tf.testEnumValue ("clip.launchMode", clip.launchMode (), LAUNCH_MODE_VALUES, LAUNCH_MODE_VALUES[0], LAUNCH_MODE_VALUES[1], LAUNCH_MODE_VALUES[2]);
+
+        // The arranger cursor clip follows the clip selected in the arranger, the project contains a
+        // clip on the Polysynth track which needs to be selected
+        final Clip arrangerClip = host.createArrangerCursorClip (8, 8);
+        tf.assertNotNull ("Arranger clip not created.", arrangerClip);
+
+        tf.testBooleanValue ("arrangerClip.exists", arrangerClip.exists (), Boolean.TRUE);
+        tf.testStringValue ("arrangerClip.getTrack.name", arrangerClip.getTrack ().name (), "Polysynth");
+        tf.testBooleanValue ("arrangerClip.canScrollStepsForwards", arrangerClip.canScrollStepsForwards (), Boolean.TRUE);
+        tf.testSettableRangedValue ("arrangerClip.getAccent", arrangerClip.getAccent (), Double.valueOf (0.5), Double.valueOf (0.0), Double.valueOf (1.0), Double.valueOf (0.6));
+        tf.testSettableBeatTimeValue ("arrangerClip.getPlayStart", arrangerClip.getPlayStart (), Double.valueOf (0.0), Double.valueOf (0.0), Double.valueOf (1.0), Double.valueOf (1.0), "001:01:01:00");
+        // While the clip loops, the play stop is the end of the loop and can't be moved
+        tf.testSettableBeatTimeValue ("arrangerClip.getPlayStop", arrangerClip.getPlayStop (), Double.valueOf (4.0), Double.valueOf (4.0), Double.valueOf (4.0), Double.valueOf (4.0), "002:01:01:00");
+        tf.testSettableBooleanValue ("arrangerClip.isLoopEnabled", arrangerClip.isLoopEnabled (), Boolean.TRUE, null, null);
+        tf.testSettableBeatTimeValue ("arrangerClip.getLoopStart", arrangerClip.getLoopStart (), Double.valueOf (0.0), Double.valueOf (0.0), Double.valueOf (1.0), Double.valueOf (2.0), "001:01:01:00");
+        tf.testSettableBeatTimeValue ("arrangerClip.getLoopLength", arrangerClip.getLoopLength (), Double.valueOf (4.0), Double.valueOf (1.0), Double.valueOf (4.0), Double.valueOf (2.0), "001:00:00:00");
+        tf.testSettableColorValue ("arrangerClip.color", arrangerClip.color (), COLOR_BLUE, COLOR_PINK);
 
         return true;
     }

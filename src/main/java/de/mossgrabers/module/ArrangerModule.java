@@ -57,12 +57,20 @@ public class ArrangerModule extends TestModule
         final CueMarker secondMarker = markerBank.getItemAt (1);
 
         tf.testBooleanValue ("arranger.markers[0].exists", firstMarker.exists (), Boolean.TRUE);
-        tf.testStringValue ("arranger.markers[0].name", firstMarker.name (), "My Mark");
+        tf.testStringValue ("arranger.markers[0].name", firstMarker.name (), "My Mark", "A", "My Test Marker", "Test");
         tf.testColorValue ("arranger.markers[0].color", firstMarker.getColor (), MARKER_COLOR, MARKER_COLOR, Double.valueOf (0));
 
         tf.testBooleanValue ("arranger.markers[1].exists", secondMarker.exists (), Boolean.FALSE);
         tf.testStringValue ("arranger.markers[1].name", secondMarker.name (), "");
         tf.testColorValue ("arranger.markers[1].color", secondMarker.getColor (), Double.valueOf (0), Double.valueOf (0), Double.valueOf (0));
+
+        // API 10
+        tf.testSettableBeatTimeValue ("arranger.markers[0].position", firstMarker.position (), Double.valueOf (1.0044946670532227), Double.valueOf (0.0), Double.valueOf (4.0), Double.valueOf (2.0), "001:02:01:01");
+        tf.testSettableBeatTimeValue ("arranger.markers[1].position", secondMarker.position (), Double.valueOf (0.0), null, null, null, "001:01:01:00");
+
+        tf.testIntegerValue ("arranger.markerBank.itemCount", markerBank.itemCount (), Integer.valueOf (1));
+        // The marker bank does not follow a cursor, therefore the cursor index can't be set
+        tf.testIntegerValue ("arranger.markerBank.cursorIndex", markerBank.cursorIndex (), Integer.valueOf (-1));
 
         return true;
     }

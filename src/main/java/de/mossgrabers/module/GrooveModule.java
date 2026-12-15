@@ -38,8 +38,8 @@ public class GrooveModule extends TestModule
 
         tf.testParameter ("groove.getEnabled", groove.getEnabled (), Double.valueOf (0.0), Double.valueOf (0.0), Double.valueOf (1.0), Double.valueOf (1.0), "Off", "Groove on/off");
         tf.testParameter ("groove.getShuffleAmount", groove.getShuffleAmount (), Double.valueOf (0.5), Double.valueOf (0.0), Double.valueOf (1.0), Double.valueOf (0.6), "50.0 %", "Shuffle amount");
-        tf.testParameter ("groove.getShuffleRate", groove.getShuffleRate (), Double.valueOf (1.0), Double.valueOf (0.0), Double.valueOf (1.0), Double.valueOf (1.0), "1/16", "Shuffle rate");
-        tf.testParameter ("groove.getAccentAmount", groove.getAccentAmount (), Double.valueOf (1.0), Double.valueOf (0.0), Double.valueOf (1.0), Double.valueOf (1.0), "100 %", "Accent amount");
+        tf.testParameter ("groove.getShuffleRate", groove.getShuffleRate (), Double.valueOf (1.0), Double.valueOf (0.0), Double.valueOf (1.0), Double.valueOf (0.0), "1/16", "Shuffle rate");
+        tf.testParameter ("groove.getAccentAmount", groove.getAccentAmount (), Double.valueOf (1.0), Double.valueOf (0.0), Double.valueOf (1.0), Double.valueOf (0.5), "100 %", "Accent amount");
         tf.testParameter ("groove.getAccentRate", groove.getAccentRate (), Double.valueOf (0.0), Double.valueOf (0.0), Double.valueOf (1.0), Double.valueOf (1.0), "1/4", "Accent rate");
         tf.testParameter ("groove.getAccentPhase", groove.getAccentPhase (), Double.valueOf (0.5), Double.valueOf (0.0), Double.valueOf (1.0), Double.valueOf (1.0), "0.00 %", "Accent phase");
 

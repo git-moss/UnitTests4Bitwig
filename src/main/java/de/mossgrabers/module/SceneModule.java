@@ -48,6 +48,14 @@ public class SceneModule extends TestModule
         final SceneBank sceneBank = host.createSceneBank (numScenes);
         tf.assertNotNull ("Scene Bank not created.", sceneBank);
 
+        // The project has 2 scenes, which fit into the bank, therefore it can't be scrolled. The
+        // bank does not follow a cursor, therefore the cursor index can't be set
+        tf.testIntegerValue ("sceneBank.itemCount", sceneBank.itemCount (), Integer.valueOf (2));
+        tf.testIntegerValue ("sceneBank.scrollPosition", sceneBank.scrollPosition (), Integer.valueOf (0));
+        tf.testBooleanValue ("sceneBank.canScrollBackwards", sceneBank.canScrollBackwards (), Boolean.FALSE);
+        tf.testBooleanValue ("sceneBank.canScrollForwards", sceneBank.canScrollForwards (), Boolean.FALSE);
+        tf.testIntegerValue ("sceneBank.cursorIndex", sceneBank.cursorIndex (), Integer.valueOf (-1));
+
         for (int i = 0; i < numScenes; i++)
         {
             final Scene scene = sceneBank.getScene (i);
@@ -57,7 +65,10 @@ public class SceneModule extends TestModule
 
             tf.testBooleanValue (sceneName + ".exists", scene.exists (), Boolean.valueOf (SCENE_VALUES[i].exists));
             tf.testIntegerValue (sceneName + ".sceneIndex", scene.sceneIndex (), Integer.valueOf (SCENE_VALUES[i].sceneIndex));
-            tf.testStringValue (sceneName + ".name", scene.name (), SCENE_VALUES[i].name);
+            if (SCENE_VALUES[i].exists)
+                tf.testStringValue (sceneName + ".name", scene.name (), SCENE_VALUES[i].name, "A", "My Test Scene", "Test");
+            else
+                tf.testStringValue (sceneName + ".name", scene.name (), SCENE_VALUES[i].name);
             tf.testIntegerValue (sceneName + ".clipCount", scene.clipCount (), Integer.valueOf (SCENE_VALUES[i].clipCount));
 
             // Scenes without a color assigned are grey, non-existing ones are black. The color is
