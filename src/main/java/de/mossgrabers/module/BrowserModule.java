@@ -73,7 +73,7 @@ public class BrowserModule extends TestModule
         tf.testStringValue ("filterColumn.name", filterColumn.name (), "Device Type");
         tf.testStringValue ("filterColumn.getWildcardItem.name", filterColumn.getWildcardItem ().name (), "Any Device Type");
 
-        tf.testIntegerValue ("browser.selectedContentTypeIndex", browser.selectedContentTypeIndex (), Integer.valueOf (1), Integer.valueOf (0), Integer.valueOf (4), Integer.valueOf (2), Integer.valueOf (0));
+        tf.testIntegerValue ("browser.selectedContentTypeIndex", browser.selectedContentTypeIndex (), Integer.valueOf (1), Integer.valueOf (0), Integer.valueOf (4), Integer.valueOf (2));
 
         host.scheduleTask (() -> delayedBrowserClose (tf, browser), TestFramework.ANSWER_DELAY);
 

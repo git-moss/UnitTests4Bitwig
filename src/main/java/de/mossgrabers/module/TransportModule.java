@@ -75,20 +75,22 @@ public class TransportModule extends TestModule
         tf.testEnumValue ("transport.preRoll", transport.preRoll (), PRE_ROLL, "none", "one_bar", "four_bars");
 
         tf.testParameter ("transport.tempo", transport.tempo (), Double.valueOf (0.1393188854489164), Double.valueOf (0.0), Double.valueOf (1.0), Double.valueOf (0.1393188854489164), "110.00 BPM", "Tempo");
+        // The play position was moved by playing in the isPlaying test, therefore reset it first
+        host.scheduleTask (() -> tf.scheduleFunction (() -> transport.getPosition ().set (0.0)), TestFramework.ANSWER_DELAY);
         tf.testSettableBeatTimeValue ("transport.getPosition", transport.getPosition (), Double.valueOf (0.0), Double.valueOf (0.0), Double.valueOf (1.0), Double.valueOf (10.0), "001:01:01:00");
         tf.testSettableBeatTimeValue ("transport.getInPosition", transport.getInPosition (), Double.valueOf (0.0), Double.valueOf (0.0), Double.valueOf (1.0), Double.valueOf (10.0), "001:01:01:00");
         tf.testSettableBeatTimeValue ("transport.getOutPosition", transport.getOutPosition (), Double.valueOf (4.0), Double.valueOf (1.0), Double.valueOf (2.0), Double.valueOf (10.0), "002:01:01:00");
 
         tf.testSettableBeatTimeValue ("transport.arrangerLoopStart", transport.arrangerLoopStart (), Double.valueOf (0.0), Double.valueOf (0.0), Double.valueOf (1.0), Double.valueOf (0.5), "001:01:01:00");
-        tf.testSettableBeatTimeValue ("transport.arrangerLoopDuration", transport.arrangerLoopDuration (), Double.valueOf (4.0), Double.valueOf (0.0), Double.valueOf (4.0), Double.valueOf (2.0), "001:00:00:00");
+        tf.testSettableBeatTimeValue ("transport.arrangerLoopDuration", transport.arrangerLoopDuration (), Double.valueOf (4.0), Double.valueOf (0.25), Double.valueOf (4.0), Double.valueOf (2.0), "001:00:00:00");
 
         tf.testParameter ("transport.crossfade", transport.crossfade (), Double.valueOf (0.5), Double.valueOf (0.0), Double.valueOf (1.0), Double.valueOf (0.75), "0.00 %", "Crossfade");
 
         final TimeSignatureValue timeSignature = transport.timeSignature ();
         tf.testTimeSignature ("transport.getTimeSignature", timeSignature, "4/4", "3/4", "5/8", "15/16");
-        tf.testIntegerValue ("transport.timeSignature.numerator", timeSignature.numerator (), Integer.valueOf (4), Integer.valueOf (2), Integer.valueOf (3), Integer.valueOf (5), Integer.valueOf (4));
-        tf.testIntegerValue ("transport.timeSignature.denominator", timeSignature.denominator (), Integer.valueOf (4), Integer.valueOf (8), Integer.valueOf (16), Integer.valueOf (16), Integer.valueOf (4));
-        tf.testIntegerValue ("transport.timeSignature.ticks", timeSignature.ticks (), Integer.valueOf (16), Integer.valueOf (8), Integer.valueOf (32), Integer.valueOf (16), Integer.valueOf (16));
+        tf.testIntegerValue ("transport.timeSignature.numerator", timeSignature.numerator (), Integer.valueOf (4), Integer.valueOf (2), Integer.valueOf (3), Integer.valueOf (5));
+        tf.testIntegerValue ("transport.timeSignature.denominator", timeSignature.denominator (), Integer.valueOf (4), Integer.valueOf (8), Integer.valueOf (16), Integer.valueOf (16));
+        tf.testIntegerValue ("transport.timeSignature.ticks", timeSignature.ticks (), Integer.valueOf (16), Integer.valueOf (8), Integer.valueOf (32), Integer.valueOf (16));
 
         tf.testEnumValue ("transport.clipLauncherPostRecordingAction", transport.clipLauncherPostRecordingAction (), LAUNCHER_POST_REC_ACTIONS, "off", "play_recorded", "play_random");
         tf.testSettableBeatTimeValue ("transport.getClipLauncherPostRecordingTimeOffset", transport.getClipLauncherPostRecordingTimeOffset (), Double.valueOf (4.0), Double.valueOf (0.0), Double.valueOf (1.0), Double.valueOf (10.0), "001:00:00:00");

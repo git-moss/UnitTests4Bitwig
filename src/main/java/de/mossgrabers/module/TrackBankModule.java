@@ -24,9 +24,39 @@ import de.mossgrabers.TestFramework;
  */
 public class TrackBankModule extends TestModule
 {
-    private static final int NUM_TRACKS = 2;
-    private static final int NUM_SENDS  = 2;
-    private static final int NUM_SCENES = 2;
+    private static final int       NUM_TRACKS   = 2;
+    private static final int       NUM_SENDS    = 2;
+    private static final int       NUM_SCENES   = 2;
+
+    // Colors used in the project
+    private static final Double [] COLOR_ORANGE =
+    {
+        Double.valueOf (1.0),
+        Double.valueOf (0.34117648005485535),
+        Double.valueOf (0.0235294122248888)
+    };
+
+    private static final Double [] COLOR_PINK   =
+    {
+        Double.valueOf (0.8509804606437683),
+        Double.valueOf (0.2196078598499298),
+        Double.valueOf (0.4392156862745098)
+    };
+
+    private static final Double [] COLOR_BLUE   =
+    {
+        Double.valueOf (0.0),
+        Double.valueOf (0.6000000238418579),
+        Double.valueOf (0.8509804010391235)
+    };
+
+    // Slots without a clip are black
+    private static final Double [] NO_COLOR     =
+    {
+        Double.valueOf (0.0),
+        Double.valueOf (0.0),
+        Double.valueOf (0.0)
+    };
 
 
     /**
@@ -67,7 +97,7 @@ public class TrackBankModule extends TestModule
             tf.testBooleanValue (trackName + ".mute", track.mute (), Boolean.FALSE);
             tf.testBooleanValue (trackName + ".solo", track.solo (), Boolean.FALSE);
             tf.testBooleanValue (trackName + ".isMutedBySolo", track.isMutedBySolo (), Boolean.FALSE);
-            tf.testColorValue (trackName + ".color", track.color (), Double.valueOf (trackIdx == 0 ? 1.0 : 0.8509804010391235), Double.valueOf (trackIdx == 0 ? 0.34117648005485535 : 0.21960784494876862), Double.valueOf (trackIdx == 0 ? 0.0235294122248888 : 0.4431372582912445));
+            tf.testSettableColorValue (trackName + ".color", track.color (), trackIdx == 0 ? COLOR_ORANGE : COLOR_PINK, trackIdx == 0 ? COLOR_PINK : COLOR_ORANGE);
             tf.testParameter (trackName + ".volume", track.volume (), Double.valueOf (trackIdx == 0 ? 0.7937005259840999 : 0.5407418735600996), Double.valueOf (0), Double.valueOf (1.0), Double.valueOf (0.25), trackIdx == 0 ? "0.0 dB" : "-10.0 dB", "Volume", null, null, null);
             tf.testParameter (trackName + ".pan", track.pan (), Double.valueOf (0.5), Double.valueOf (0), Double.valueOf (1.0), Double.valueOf (0.25), "0.00 %", "Pan", null, null, null);
 
@@ -104,24 +134,28 @@ public class TrackBankModule extends TestModule
                 tf.testStringValue (slotName + ".name", slot.name (), trackIdx == 0 ? slotIdx == 0 ? "Drummerboy" : "" : slotIdx == 0 ? "" : "Yeah!");
                 tf.testBooleanValue (slotName + ".hasContent", slot.hasContent (), Boolean.valueOf (trackIdx == slotIdx));
                 tf.testIntegerValue (slotName + ".sceneIndex", slot.sceneIndex (), Integer.valueOf (slotIdx));
-                tf.testColorValue (slotName + ".color", slot.color (), Double.valueOf (trackIdx == 0 ? 0.0 : 0.8509804010391235), Double.valueOf (trackIdx == 0 ? 0.6000000238418579 : 0.21960784494876862), Double.valueOf (trackIdx == 0 ? 0.8509804010391235 : 0.4431372582912445));
+                // Only slots with a clip can change their color
+                if (trackIdx == slotIdx)
+                    tf.testSettableColorValue (slotName + ".color", slot.color (), trackIdx == 0 ? COLOR_BLUE : COLOR_PINK, trackIdx == 0 ? COLOR_PINK : COLOR_BLUE);
+                else
+                    tf.testColorValue (slotName + ".color", slot.color (), NO_COLOR[0], NO_COLOR[1], NO_COLOR[2]);
 
                 // States
                 tf.testBooleanValue (slotName + ".isPlaying", slot.isPlaying (), Boolean.FALSE);
                 tf.testBooleanValue (slotName + ".isPlaybackQueued", slot.isPlaybackQueued (), Boolean.FALSE);
                 tf.testBooleanValue (slotName + ".isRecording", slot.isRecording (), Boolean.FALSE);
                 tf.testBooleanValue (slotName + ".isRecordingQueued", slot.isRecordingQueued (), Boolean.FALSE);
-                tf.testBooleanValue (slotName + ".isSelected", slot.isSelected (), Boolean.valueOf (trackIdx == 0));
+                tf.testBooleanValue (slotName + ".isSelected", slot.isSelected (), Boolean.valueOf (trackIdx == 0 && slotIdx == 0));
                 tf.testBooleanValue (slotName + ".isStopQueued", slot.isStopQueued (), Boolean.FALSE);
             }
-
-            // Test FX
-            final TrackBank fxTrackBank = host.createEffectTrackBank (NUM_TRACKS, NUM_SCENES);
-            tf.assertNotNull ("FX Track bank not created.", fxTrackBank);
-
-            tf.testIntegerValue ("fxTrackBank.itemCount", fxTrackBank.itemCount (), Integer.valueOf (1));
-            tf.testBooleanValue ("fxTrackBank.track0.getIsPreFader", fxTrackBank.getItemAt (0).getIsPreFader (), Boolean.FALSE);
         }
+
+        // Test FX
+        final TrackBank fxTrackBank = host.createEffectTrackBank (NUM_TRACKS, NUM_SCENES);
+        tf.assertNotNull ("FX Track bank not created.", fxTrackBank);
+
+        tf.testIntegerValue ("fxTrackBank.itemCount", fxTrackBank.itemCount (), Integer.valueOf (1));
+        tf.testBooleanValue ("fxTrackBank.track0.getIsPreFader", fxTrackBank.getItemAt (0).getIsPreFader (), Boolean.FALSE);
 
         return true;
     }

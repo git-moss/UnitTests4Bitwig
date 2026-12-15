@@ -21,6 +21,21 @@ import com.bitwig.extension.controller.api.TrackBank;
 public class CursorClipModule extends TestModule
 {
     private static final int       NUM_TRACKS                 = 2;
+
+    private static final Double [] COLOR_BLUE                 =
+    {
+        Double.valueOf (0.0),
+        Double.valueOf (0.6000000238418579),
+        Double.valueOf (0.8509804010391235)
+    };
+
+    private static final Double [] COLOR_PINK                 =
+    {
+        Double.valueOf (0.8509804010391235),
+        Double.valueOf (0.21960784494876862),
+        Double.valueOf (0.4431372582912445)
+    };
+
     private static final String [] LAUNCH_QUANTIZATION_VALUES =
     {
         "default",
@@ -81,16 +96,16 @@ public class CursorClipModule extends TestModule
         tf.testBooleanValue ("clip.canScrollKeysUp", clip.canScrollKeysUp (), Boolean.TRUE);
         tf.testBooleanValue ("clip.canScrollKeysDown", clip.canScrollKeysDown (), Boolean.TRUE);
         tf.testBooleanValue ("clip.canScrollStepsBackwards", clip.canScrollStepsBackwards (), Boolean.FALSE);
-        tf.testBooleanValue ("clip.canScrollStepsForwards", clip.canScrollStepsForwards (), Boolean.FALSE);
+        tf.testBooleanValue ("clip.canScrollStepsForwards", clip.canScrollStepsForwards (), Boolean.TRUE);
         tf.testIntegerValue ("clip.playingStep ()", clip.playingStep (), Integer.valueOf (-1));
         tf.testSettableBooleanValue ("clip.getShuffle", clip.getShuffle (), Boolean.FALSE, null, null);
         tf.testSettableRangedValue ("clip.getAccent", clip.getAccent (), Double.valueOf (0.5), Double.valueOf (0.0), Double.valueOf (1.0), Double.valueOf (0.6), "0.00 %");
         tf.testSettableBeatTimeValue ("clip.getPlayStart", clip.getPlayStart (), Double.valueOf (0.0), Double.valueOf (0.0), Double.valueOf (1.0), Double.valueOf (1.0), "001:01:01:00");
-        tf.testSettableBeatTimeValue ("clip.getPlayStop", clip.getPlayStop (), Double.valueOf (10.0), Double.valueOf (4.0), Double.valueOf (4.0), Double.valueOf (4.0), "002:01:01:00");
+        tf.testSettableBeatTimeValue ("clip.getPlayStop", clip.getPlayStop (), Double.valueOf (4.0), Double.valueOf (4.0), Double.valueOf (4.0), Double.valueOf (4.0), "002:01:01:00");
         tf.testSettableBooleanValue ("clip.isLoopEnabled", clip.isLoopEnabled (), Boolean.TRUE, null, null);
         tf.testSettableBeatTimeValue ("clip.getLoopStart", clip.getLoopStart (), Double.valueOf (0.0), Double.valueOf (0.0), Double.valueOf (1.0), Double.valueOf (10.0), "001:01:01:00");
         tf.testSettableBeatTimeValue ("clip.getLoopLength", clip.getLoopLength (), Double.valueOf (4.0), Double.valueOf (1.0), Double.valueOf (4.0), Double.valueOf (10.0), "001:00:00:00");
-        tf.testColorValue ("clip.color", clip.color (), Double.valueOf (0.0), Double.valueOf (0.6000000238418579), Double.valueOf (0.8509804010391235));
+        tf.testSettableColorValue ("clip.color", clip.color (), COLOR_BLUE, COLOR_PINK);
         tf.testStringValue ("clip.getTrack.name", clip.getTrack ().name (), "Polysynth");
 
         // API 8

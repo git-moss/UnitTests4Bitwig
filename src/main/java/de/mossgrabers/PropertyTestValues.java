@@ -29,6 +29,8 @@ public class PropertyTestValues<V extends Value<?>, T>
     private final T      maxValue;
     private final T      testValue;
     private T            observed;
+    private T            resetValue;
+    private T            unsubscribedValue;
 
 
     /**
@@ -103,6 +105,50 @@ public class PropertyTestValues<V extends Value<?>, T>
     public void setObserved (final T observed)
     {
         this.observed = observed;
+    }
+
+
+    /**
+     * Get the value to which the property is reset after testing.
+     *
+     * @return The value, null if it could not be read
+     */
+    public T getResetValue ()
+    {
+        return this.resetValue;
+    }
+
+
+    /**
+     * Set the value to which the property is reset after testing.
+     *
+     * @param resetValue The value
+     */
+    public void setResetValue (final T resetValue)
+    {
+        this.resetValue = resetValue;
+    }
+
+
+    /**
+     * Get the observed value right after unsubscribing.
+     *
+     * @return The value
+     */
+    public T getUnsubscribedValue ()
+    {
+        return this.unsubscribedValue;
+    }
+
+
+    /**
+     * Set the observed value right after unsubscribing.
+     *
+     * @param unsubscribedValue The value
+     */
+    public void setUnsubscribedValue (final T unsubscribedValue)
+    {
+        this.unsubscribedValue = unsubscribedValue;
     }
 
 

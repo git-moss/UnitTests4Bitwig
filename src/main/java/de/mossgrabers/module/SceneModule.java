@@ -18,6 +18,8 @@ import com.bitwig.extension.controller.api.SceneBank;
  */
 public class SceneModule extends TestModule
 {
+    private static final Double       SCENE_COLOR  = Double.valueOf (0.2862745225429535);
+    private static final Double       NO_COLOR     = Double.valueOf (0.0);
     private static final SceneVals [] SCENE_VALUES =
     {
         new SceneVals (true, 0, "1st Scene", 1),
@@ -57,7 +59,12 @@ public class SceneModule extends TestModule
             tf.testIntegerValue (sceneName + ".sceneIndex", scene.sceneIndex (), Integer.valueOf (SCENE_VALUES[i].sceneIndex));
             tf.testStringValue (sceneName + ".name", scene.name (), SCENE_VALUES[i].name);
             tf.testIntegerValue (sceneName + ".clipCount", scene.clipCount (), Integer.valueOf (SCENE_VALUES[i].clipCount));
-            tf.testColorValue (sceneName + ".color", scene.color (), Double.valueOf (0.0), Double.valueOf (0.6000000238418579), Double.valueOf (0.8509804010391235));
+
+            // Scenes without a color assigned are grey, non-existing ones are black. The color is
+            // not set for testing since there is no way to restore the 'no color' state of a scene
+            // via the API: setting the grey assigns the closest palette color instead
+            final Double color = SCENE_VALUES[i].exists ? SCENE_COLOR : NO_COLOR;
+            tf.testColorValue (sceneName + ".color", scene.color (), color, color, color);
         }
 
         return true;

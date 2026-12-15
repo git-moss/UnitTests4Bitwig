@@ -67,6 +67,18 @@ public class ConsoleLogger
 
 
     /**
+     * Prints a warning message.
+     *
+     * @param message The message
+     * @param padDepth The padding, 1 or 2
+     */
+    public void warn (final String message, final int padDepth)
+    {
+        this.host.println (buildMsg ("WARNING: " + message, padDepth));
+    }
+
+
+    /**
      * Prints an info message.
      *
      * @param message The message
