@@ -902,7 +902,25 @@ public class TestFramework
     }
 
 
-    private void assertEquals (final String name, final Object expectedValue, final Object actualValue)
+    /**
+     * Log the name of a test which does not test a property value.
+     *
+     * @param name The name of the test
+     */
+    public void logTestName (final String name)
+    {
+        this.logger.info ("Test " + name, 1);
+    }
+
+
+    /**
+     * Test if the actual value matches the expected value and log the result.
+     *
+     * @param name The name of the tested value
+     * @param expectedValue The expected value, or a set of possible values
+     * @param actualValue The actual value
+     */
+    public void assertEquals (final String name, final Object expectedValue, final Object actualValue)
     {
         // Check for several possible result values
         final boolean isEqual = expectedValue instanceof final Set<?> values ? containsValue (values, actualValue) : isEqual (expectedValue, actualValue);
