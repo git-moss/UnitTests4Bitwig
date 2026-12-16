@@ -6,7 +6,9 @@ package de.mossgrabers.module;
 
 import de.mossgrabers.TestFramework;
 
+import com.bitwig.extension.controller.api.BrowserFilterBank;
 import com.bitwig.extension.controller.api.BrowserFilterColumn;
+import com.bitwig.extension.controller.api.BrowserPanel;
 import com.bitwig.extension.controller.api.ControllerHost;
 import com.bitwig.extension.controller.api.CursorDevice;
 import com.bitwig.extension.controller.api.CursorTrack;
@@ -21,14 +23,55 @@ import com.bitwig.extension.controller.api.PopupBrowser;
 public class BrowserModule extends TestModule
 {
     private static final int       NUM_SENDS       = 2;
+    private static final int       NUM_SECTIONS    = 8;
 
     private static final String [] BROWSER_COLUMNS =
     {
         "Devices",
-        "Presets",
-        "Multisamples",
+        "Plug-ins",
+        "Bitwig Presets",
+        "Plug-in Presets",
         "Samples",
-        "Music"
+        "Multisamples",
+        "Music",
+        "Impulses",
+        "Wavetables",
+        "Tuning Files",
+        "Sliced Audio"
+    };
+
+    private static final String [] FILTER_COLUMNS  =
+    {
+        "Category",
+        "Creator",
+        "Device",
+        "Device Type",
+        "File Type",
+        "Location",
+        "Collections",
+        "Tags"
+    };
+
+    private static final String [] WILDCARD_ITEMS  =
+    {
+        "Any Category",
+        "Any Creator",
+        "All Devices",
+        "Any Device Type",
+        "Any File Type",
+        "All Locations",
+        "",
+        "Any Tags"
+    };
+
+    private static final String [] FILTER_SECTIONS =
+    {
+        "Location",
+        "File Kind",
+        "Category",
+        "Creator",
+        "Device",
+        "Tags"
     };
 
 
@@ -52,32 +95,84 @@ public class BrowserModule extends TestModule
         final CursorDevice cursorDevice = cursorTrack.createCursorDevice ();
         tf.assertNotNull ("Cursor Device not created.", cursorDevice);
 
+        // Make sure that the first track and its first device are selected for testing
+        host.scheduleTask (() -> tf.scheduleFunction (() -> {
+            cursorTrack.selectFirst ();
+            cursorDevice.selectFirst ();
+        }), TestFramework.ANSWER_DELAY);
+
         final PopupBrowser browser = host.createPopupBrowser ();
         tf.assertNotNull ("Browser not created.", browser);
         browser.exists ().markInterested ();
 
-        final BrowserFilterColumn filterColumn = browser.deviceTypeColumn ();
-        tf.assertNotNull ("Filter Column not created.", filterColumn);
-
         host.scheduleTask (() -> delayedBrowserOpen (tf, cursorDevice), TestFramework.ANSWER_DELAY);
+        // The browser remembers the last selected content type, therefore select a defined one
+        host.scheduleTask (() -> tf.scheduleFunction (() -> browser.selectedContentTypeIndex ().set (2)), TestFramework.ANSWER_DELAY);
 
         tf.testBooleanValue ("browser.exists", browser.exists (), Boolean.TRUE);
-        tf.testStringValue ("browser.selectedContentTypeName", browser.selectedContentTypeName (), "Presets");
+        tf.testStringValue ("browser.selectedContentTypeName", browser.selectedContentTypeName (), "Bitwig Presets");
         tf.testStringArrayValue ("browser.contentTypeNames", browser.contentTypeNames (), BROWSER_COLUMNS);
 
-        tf.testStringValue ("browser.title", browser.title (), "Select content to hotswap with device");
+        tf.testStringValue ("browser.title", browser.title (), "Select replacement content");
         tf.testBooleanValue ("browser.canAudition", browser.canAudition ());
         tf.testSettableBooleanValue ("browser.shouldAudition", browser.shouldAudition ());
 
-        tf.testBooleanValue ("filterColumn.exists", filterColumn.exists (), Boolean.TRUE);
-        tf.testStringValue ("filterColumn.name", filterColumn.name (), "Device Type");
-        tf.testStringValue ("filterColumn.getWildcardItem.name", filterColumn.getWildcardItem ().name (), "Any Device Type");
+        final BrowserFilterColumn [] filterColumns =
+        {
+            browser.categoryColumn (),
+            browser.creatorColumn (),
+            browser.deviceColumn (),
+            browser.deviceTypeColumn (),
+            browser.fileTypeColumn (),
+            browser.locationColumn (),
+            browser.smartCollectionColumn (),
+            browser.tagColumn ()
+        };
+        for (int i = 0; i < filterColumns.length; i++)
+            testFilterColumn (tf, filterColumns[i], i);
 
-        tf.testIntegerValue ("browser.selectedContentTypeIndex", browser.selectedContentTypeIndex (), Integer.valueOf (1), Integer.valueOf (0), Integer.valueOf (4), Integer.valueOf (2));
+        // API 26 - the browser search requires the Beta API. The sources and the number of results
+        // depend on the installed content, therefore they are not tested
+        tf.testStringValue ("browser.searchText", browser.searchText (), "", "A", "My Search", "Test");
+        tf.testStringValue ("browser.selectedSourceName", browser.selectedSourceName (), "Everything");
+        tf.testStringValue ("browser.filterSummary", browser.filterSummary (), "Bitwig Presets");
+        tf.testIntegerValue ("browser.sources.selectedIndex", browser.sources ().selectedIndex (), Integer.valueOf (-1));
+
+        // The shown filter sections depend on the source and the content type
+        final BrowserFilterBank filterBank = browser.createFilterBank (NUM_SECTIONS);
+        tf.assertNotNull ("Filter bank not created.", filterBank);
+        tf.testIntegerValue ("browser.filterBank.itemCount", filterBank.itemCount (), Integer.valueOf (FILTER_SECTIONS.length));
+        for (int i = 0; i < FILTER_SECTIONS.length; i++)
+            tf.testStringValue ("browser.filterBank.getItemAt (" + i + ").name", filterBank.getItemAt (i).name (), FILTER_SECTIONS[i]);
+
+        // The browser panel only exists if it is shown in the main window
+        final BrowserPanel browserPanel = host.createBrowserPanel ();
+        tf.assertNotNull ("Browser panel not created.", browserPanel);
+        tf.testBooleanValue ("browserPanel.exists", browserPanel.exists (), Boolean.TRUE);
+        tf.testStringValue ("browserPanel.selectedSourceName", browserPanel.selectedSourceName (), "Everything");
+        tf.testStringValue ("browserPanel.searchText", browserPanel.searchText (), "");
+
+        tf.testIntegerValue ("browser.selectedContentTypeIndex", browser.selectedContentTypeIndex (), Integer.valueOf (2), Integer.valueOf (0), Integer.valueOf (10), Integer.valueOf (4));
 
         host.scheduleTask (() -> delayedBrowserClose (tf, browser), TestFramework.ANSWER_DELAY);
 
         return true;
+    }
+
+
+    private static void testFilterColumn (final TestFramework tf, final BrowserFilterColumn column, final int index)
+    {
+        final String name = FILTER_COLUMNS[index];
+        final String columnName = "browser.filterColumn[" + name + "]";
+        tf.testBooleanValue (columnName + ".exists", column.exists (), Boolean.TRUE);
+        tf.testStringValue (columnName + ".name", column.name (), name);
+        tf.testStringValue (columnName + ".getWildcardItem.name", column.getWildcardItem ().name (), WILDCARD_ITEMS[index]);
+        // The device and collections columns have no selected wildcard item
+        tf.testBooleanValue (columnName + ".getWildcardItem.isSelected", column.getWildcardItem ().isSelected (), Boolean.valueOf (!"Device".equals (name) && !"Collections".equals (name)));
+
+        // API 26
+        tf.testBooleanValue (columnName + ".isFiltering", column.isFiltering (), Boolean.FALSE);
+        tf.testStringValue (columnName + ".filterSummary", column.filterSummary (), name);
     }
 
 

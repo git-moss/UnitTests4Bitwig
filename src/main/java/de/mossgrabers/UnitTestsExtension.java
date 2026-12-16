@@ -8,6 +8,7 @@ import de.mossgrabers.module.ApplicationModule;
 import de.mossgrabers.module.ArrangerModule;
 import de.mossgrabers.module.BrowserModule;
 import de.mossgrabers.module.CursorClipModule;
+import de.mossgrabers.module.CursorDeviceModule;
 import de.mossgrabers.module.GrooveModule;
 import de.mossgrabers.module.MixerModule;
 import de.mossgrabers.module.NoteRepeatModule;
@@ -62,6 +63,7 @@ public class UnitTestsExtension extends ControllerExtension
         this.modules.add (new GrooveModule ());
         this.modules.add (new SceneModule ());
         this.modules.add (new CursorClipModule ());
+        this.modules.add (new CursorDeviceModule ());
         this.modules.add (new BrowserModule ());
         this.modules.add (new TrackBankModule ());
         this.modules.add (new NoteRepeatModule ());

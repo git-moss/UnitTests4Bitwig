@@ -81,6 +81,16 @@ public class UnitTestsExtensionDefinition extends ControllerExtensionDefinition
 
     /** {@inheritDoc} */
     @Override
+    public boolean isUsingBetaAPI ()
+    {
+        // The browser search properties (BrowserSearch, API 26) are only available with the Beta
+        // API, although the Javadoc does not mark them as beta
+        return true;
+    }
+
+
+    /** {@inheritDoc} */
+    @Override
     public int getNumMidiInPorts ()
     {
         // An input is needed to test note repeat

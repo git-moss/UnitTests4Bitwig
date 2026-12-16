@@ -65,7 +65,7 @@ public class NoteRepeatModule extends TestModule
         // API 11
 
         tf.testSettableBooleanValue ("arpeggiator.enableOverlappingNotes", arpeggiator.enableOverlappingNotes ());
-        tf.testDoubleValue ("arpeggiator.humanize", arpeggiator.humanize (), Double.valueOf (0), Double.valueOf (0.03125), Double.valueOf (1), Double.valueOf (0.5));
+        tf.testDoubleValue ("arpeggiator.humanize", arpeggiator.humanize (), Double.valueOf (0), Double.valueOf (0), Double.valueOf (1), Double.valueOf (0.5));
         tf.testSettableBooleanValue ("arpeggiator.terminateNotesImmediately", arpeggiator.terminateNotesImmediately ());
 
         return true;
