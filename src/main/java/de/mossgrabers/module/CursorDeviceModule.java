@@ -7,9 +7,11 @@ package de.mossgrabers.module;
 import de.mossgrabers.TestFramework;
 
 import com.bitwig.extension.controller.api.ControllerHost;
+import com.bitwig.extension.controller.api.CursorDeviceSlot;
 import com.bitwig.extension.controller.api.CursorRemoteControlsPage;
 import com.bitwig.extension.controller.api.CursorTrack;
 import com.bitwig.extension.controller.api.DeviceBank;
+import com.bitwig.extension.controller.api.DeviceSlot;
 import com.bitwig.extension.controller.api.PinnableCursorDevice;
 
 import java.util.Collections;
@@ -74,6 +76,15 @@ public class CursorDeviceModule extends TestModule
             "FX",
             "Note FX"
         });
+
+        // Device.getCursorSlot () is declared as DeviceSlot but selectSlot () is only available in
+        // CursorDeviceSlot, check if a cast is possible (Framework4Bitwig issue #228)
+        final DeviceSlot cursorSlot = cursorDevice.getCursorSlot ();
+        tf.assertNotNull ("Cursor slot not created.", cursorSlot);
+        host.scheduleTask (() -> tf.scheduleFunction (() -> {
+            tf.logTestName ("cursorDevice.getCursorSlot instanceof CursorDeviceSlot");
+            tf.assertEquals ("cursorDevice.getCursorSlot instanceof CursorDeviceSlot", Boolean.TRUE, Boolean.valueOf (cursorSlot instanceof CursorDeviceSlot));
+        }), TestFramework.ANSWER_DELAY);
         tf.testStringValue ("cursorDevice.presetName", cursorDevice.presetName (), "init");
         tf.testStringValue ("cursorDevice.presetCategory", cursorDevice.presetCategory (), "");
         tf.testStringValue ("cursorDevice.presetCreator", cursorDevice.presetCreator (), "");

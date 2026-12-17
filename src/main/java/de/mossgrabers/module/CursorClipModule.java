@@ -117,6 +117,9 @@ public class CursorClipModule extends TestModule
         // API 9 / available values did change with API 18
         tf.testEnumValue ("clip.launchMode", clip.launchMode (), LAUNCH_MODE_VALUES, LAUNCH_MODE_VALUES[0], LAUNCH_MODE_VALUES[1], LAUNCH_MODE_VALUES[2]);
 
+        // Scroll the steps of the 1 bar clip, the window shows 8 of its 16 steps
+        registerScrollStepsTests (tf, host, "clip", clip);
+
         // The arranger cursor clip follows the clip selected in the arranger, the project contains a
         // clip on the Polysynth track which needs to be selected
         final Clip arrangerClip = host.createArrangerCursorClip (8, 8);
@@ -134,6 +137,43 @@ public class CursorClipModule extends TestModule
         tf.testSettableBeatTimeValue ("arrangerClip.getLoopLength", arrangerClip.getLoopLength (), Double.valueOf (4.0), Double.valueOf (1.0), Double.valueOf (4.0), Double.valueOf (2.0), "001:00:00:00");
         tf.testSettableColorValue ("arrangerClip.color", arrangerClip.color (), COLOR_BLUE, COLOR_PINK);
 
+        // Scroll the steps of the 1 bar clip, the window shows 8 of its 16 steps
+        registerScrollStepsTests (tf, host, "arrangerClip", arrangerClip);
+
         return true;
+    }
+
+
+    private static void registerScrollStepsTests (final TestFramework tf, final ControllerHost host, final String clipName, final Clip clip)
+    {
+        clip.canScrollStepsBackwards ().markInterested ();
+        clip.canScrollStepsForwards ().markInterested ();
+        host.scheduleTask (() -> delayedScrollStepsTests (tf, clipName, clip), TestFramework.ANSWER_DELAY);
+    }
+
+
+    private static void delayedScrollStepsTests (final TestFramework tf, final String clipName, final Clip clip)
+    {
+        tf.scheduleFunction (() -> {
+            tf.logTestName (clipName + ".scrollSteps");
+            clip.setStepSize (0.25);
+            clip.scrollToStep (0);
+        });
+
+        tf.scheduleFunction (clip::scrollStepsStepForward);
+        tf.scheduleFunction (() -> assertScrollSteps (tf, clipName, clip, "step forward", Boolean.TRUE, Boolean.TRUE));
+        tf.scheduleFunction (clip::scrollStepsStepBackwards);
+        tf.scheduleFunction (() -> assertScrollSteps (tf, clipName, clip, "step backwards", Boolean.FALSE, Boolean.TRUE));
+        tf.scheduleFunction (clip::scrollStepsPageForward);
+        tf.scheduleFunction (() -> assertScrollSteps (tf, clipName, clip, "page forward", Boolean.TRUE, Boolean.FALSE));
+        tf.scheduleFunction (clip::scrollStepsPageBackwards);
+        tf.scheduleFunction (() -> assertScrollSteps (tf, clipName, clip, "page backwards", Boolean.FALSE, Boolean.TRUE));
+    }
+
+
+    private static void assertScrollSteps (final TestFramework tf, final String clipName, final Clip clip, final String action, final Boolean backwards, final Boolean forwards)
+    {
+        tf.assertEquals (clipName + ".canScrollStepsBackwards after " + action, backwards, Boolean.valueOf (clip.canScrollStepsBackwards ().get ()));
+        tf.assertEquals (clipName + ".canScrollStepsForwards after " + action, forwards, Boolean.valueOf (clip.canScrollStepsForwards ().get ()));
     }
 }
