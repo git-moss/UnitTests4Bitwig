@@ -90,7 +90,8 @@ public class ApplicationModule extends TestModule
         tf.testBooleanValue ("application.canUndo", application.canUndo ());
         tf.testBooleanValue ("application.canRedo", application.canRedo ());
 
-        // API 26 - the focused panel depends on the user interface, therefore all values are allowed
+        // API 26 - the focused panel depends on the user interface, therefore all values are
+        // allowed
         tf.testEnumValue ("application.focusedPanel", application.focusedPanel (), FOCUSED_PANELS, null, null, null);
 
         final QuantizeSettings quantizeSettings = application.quantizeSettings ();

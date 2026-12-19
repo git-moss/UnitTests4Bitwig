@@ -4,12 +4,12 @@
 
 package de.mossgrabers.module;
 
-import de.mossgrabers.BooleanSetting;
-import de.mossgrabers.TestFramework;
-
 import com.bitwig.extension.controller.api.ControllerHost;
 import com.bitwig.extension.controller.api.Preferences;
 import com.bitwig.extension.controller.api.SettableEnumValue;
+
+import de.mossgrabers.BooleanSetting;
+import de.mossgrabers.TestFramework;
 
 
 /**
@@ -27,7 +27,7 @@ public abstract class TestModule
      *
      * @param moduleName The name of the module
      */
-    public TestModule (final String moduleName)
+    protected TestModule (final String moduleName)
     {
         this.moduleName = moduleName;
     }

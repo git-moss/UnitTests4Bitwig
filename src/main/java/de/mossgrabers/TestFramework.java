@@ -43,8 +43,12 @@ import de.mossgrabers.module.BrowserModule;
  */
 public class TestFramework
 {
+    private static final String        TAG_DISPLAYED_VALUE = ".displayedValue";
+
+    private static final String        OK                  = "', OK.";
+
     /** The options for testing the value access. */
-    public static final String []                       VALUE_ACCESS       =
+    public static final String []      VALUE_ACCESS        =
     {
         "Getter",
         "Observer",
@@ -52,16 +56,16 @@ public class TestFramework
     };
 
     /** The delay to wait for an answer from Bitwig. */
-    public static final int                             ANSWER_DELAY       = 100;
+    public static final int            ANSWER_DELAY        = 100;
 
-    private static final String                         OBSERVING_PROPERTY = "Observing property ";
-    private static final Set<Boolean>                   BOOLEAN_OPTS       = Set.of (Boolean.FALSE, Boolean.TRUE);
+    private static final String        OBSERVING_PROPERTY  = "Observing property ";
+    private static final Set<Boolean>  BOOLEAN_OPTS        = Set.of (Boolean.FALSE, Boolean.TRUE);
 
-    private final ConsoleLogger                         logger;
-    private final ControllerHost                        host;
-    private final LinkedList<Runnable>                  scheduler          = new LinkedList<> ();
-    private final Set<ColorValue>                       blueFixedColors    = Collections.newSetFromMap (new IdentityHashMap<> ());
-    private SettableEnumValue                           valueAccessSetting;
+    private final ConsoleLogger        logger;
+    private final ControllerHost       host;
+    private final LinkedList<Runnable> scheduler           = new LinkedList<> ();
+    private final Set<ColorValue>      blueFixedColors     = Collections.newSetFromMap (new IdentityHashMap<> ());
+    private SettableEnumValue          valueAccessSetting;
 
 
     /**
@@ -175,7 +179,7 @@ public class TestFramework
         if (minValue != null)
             this.testSettableRangedValue (propertyName + ".value", property.value (), defaultValue, minValue, maxValue, testValue);
         this.testRangedValue (propertyName + ".modulatedValue", property.modulatedValue (), defaultValue);
-        this.testStringValue (propertyName + ".displayedValue", property.displayedValue (), defaultDisplayValue);
+        this.testStringValue (propertyName + TAG_DISPLAYED_VALUE, property.displayedValue (), defaultDisplayValue);
     }
 
 
@@ -391,7 +395,7 @@ public class TestFramework
         final PropertyTestValues<RangedValue, Double> propertyObject = this.enableRangedValue (propertyName, property, defaultValue, minValue, maxValue, testValue);
         this.host.scheduleTask (() -> this.delayedTestValue (propertyObject), ANSWER_DELAY);
         if (defaultDisplayValue != null)
-            this.testStringValue (propertyName + ".displayedValue", property.displayedValue (), defaultDisplayValue);
+            this.testStringValue (propertyName + TAG_DISPLAYED_VALUE, property.displayedValue (), defaultDisplayValue);
     }
 
 
@@ -421,7 +425,7 @@ public class TestFramework
         final PropertyTestValues<RangedValue, Double> propertyObject = this.enableRangedValue (propertyName, property, defaultValue, null, null, null);
         this.host.scheduleTask (() -> this.delayedTestValue (propertyObject), ANSWER_DELAY);
         if (defaultDisplayValue != null)
-            this.testStringValue (propertyName + ".displayedValue", property.displayedValue (), defaultDisplayValue);
+            this.testStringValue (propertyName + TAG_DISPLAYED_VALUE, property.displayedValue (), defaultDisplayValue);
     }
 
 
@@ -437,7 +441,7 @@ public class TestFramework
      */
     public void testEnumValue (final String propertyName, final EnumValue property, final String [] defaultValues, final String minValue, final String maxValue, final String testValue)
     {
-        final Set<String> defaultValuesSet = new HashSet<> (defaultValues.length);
+        final Set<String> defaultValuesSet = HashSet.newHashSet (defaultValues.length);
         Collections.addAll (defaultValuesSet, defaultValues);
         this.testEnumValue (propertyName, property, defaultValuesSet, minValue, maxValue, testValue);
     }
@@ -875,7 +879,7 @@ public class TestFramework
             }
             catch (final RuntimeException ex)
             {
-                this.logger.fine (name + " (get): '" + ex.getLocalizedMessage () + "', OK.", 2);
+                this.logger.fine (name + " (get): '" + ex.getLocalizedMessage () + OK, 2);
             }
         }
 
@@ -887,7 +891,7 @@ public class TestFramework
         final T unsubscribedValue = propertyObject.getUnsubscribedValue ();
         final T observedValue = propertyObject.getObserved ();
         if (isEqual (unsubscribedValue, observedValue))
-            this.logger.fine (name + " (observed) value stayed '" + printValue (observedValue) + "', OK.", 2);
+            this.logger.fine (name + " (observed) value stayed '" + printValue (observedValue) + OK, 2);
         else
             this.logger.warn (name + " (observed) value changed from '" + printValue (unsubscribedValue) + "' to '" + printValue (observedValue) + "' while unsubscribed.", 2);
     }
@@ -968,7 +972,7 @@ public class TestFramework
     private void printEqualsMessage (final String prefix, final boolean condition, final Object expectedValue, final Object actualValue, final int padDepth)
     {
         if (condition)
-            this.logger.fine (prefix + " value was '" + printValue (actualValue) + "', OK.", padDepth);
+            this.logger.fine (prefix + " value was '" + printValue (actualValue) + OK, padDepth);
         else
             this.logger.error (prefix + " value was '" + printValue (actualValue) + "' but must be '" + printValue (expectedValue) + "'.", padDepth);
     }
@@ -997,7 +1001,7 @@ public class TestFramework
         final StringBuilder sb = new StringBuilder ();
         for (final Object s: value)
         {
-            if (sb.length () > 0)
+            if (!sb.isEmpty ())
                 sb.append (", ");
             sb.append (printValue (s));
         }
@@ -1064,23 +1068,22 @@ public class TestFramework
 
     private <V extends Value<?>> Object getPropertyValue (final V property)
     {
-        if (property instanceof BooleanValue)
-            return Boolean.valueOf (((BooleanValue) property).get ());
-        if (property instanceof StringValue)
-            return ((StringValue) property).get ();
-        if (property instanceof IntegerValue)
-            return Integer.valueOf (((IntegerValue) property).get ());
-        if (property instanceof DoubleValue)
-            return Double.valueOf (((DoubleValue) property).get ());
-        if (property instanceof RangedValue)
-            return Double.valueOf (((RangedValue) property).get ());
-        if (property instanceof EnumValue)
-            return ((EnumValue) property).get ();
-        if (property instanceof TimeSignatureValue)
-            return ((TimeSignatureValue) property).get ();
-        if (property instanceof ColorValue)
+        if (property instanceof final BooleanValue booleanValue)
+            return Boolean.valueOf (booleanValue.get ());
+        if (property instanceof final StringValue stringValue)
+            return stringValue.get ();
+        if (property instanceof final IntegerValue integerValue)
+            return Integer.valueOf (integerValue.get ());
+        if (property instanceof final DoubleValue doubleValue)
+            return Double.valueOf (doubleValue.get ());
+        if (property instanceof final RangedValue rangedValue)
+            return Double.valueOf (rangedValue.get ());
+        if (property instanceof final EnumValue enumValue)
+            return enumValue.get ();
+        if (property instanceof final TimeSignatureValue timeSignatureValue)
+            return timeSignatureValue.get ();
+        if (property instanceof final ColorValue colorValue)
         {
-            final ColorValue colorValue = (ColorValue) property;
             final double blue = colorValue.blue ();
             return new Double []
             {
@@ -1089,8 +1092,8 @@ public class TestFramework
                 Double.valueOf (this.blueFixedColors.contains (colorValue) ? fixBlue (blue) : blue)
             };
         }
-        if (property instanceof StringArrayValue)
-            return ((StringArrayValue) property).get ();
+        if (property instanceof final StringArrayValue stringArrayValue)
+            return stringArrayValue.get ();
 
         this.logger.error ("Not implemented property type: " + property.getClass (), 2);
         return null;
@@ -1099,52 +1102,52 @@ public class TestFramework
 
     private <V extends Value<?>, T> void setPropertyValue (final V property, final T testValue)
     {
-        if (property instanceof SettableBooleanValue)
+        if (property instanceof final SettableBooleanValue settableBooleanValue)
         {
-            ((SettableBooleanValue) property).set (((Boolean) testValue).booleanValue ());
+            settableBooleanValue.set (((Boolean) testValue).booleanValue ());
             return;
         }
 
-        if (property instanceof SettableStringValue)
+        if (property instanceof final SettableStringValue settableStringValue)
         {
-            ((SettableStringValue) property).set ((String) testValue);
+            settableStringValue.set ((String) testValue);
             return;
         }
 
-        if (property instanceof SettableIntegerValue)
+        if (property instanceof final SettableIntegerValue settableIntegerValue)
         {
-            ((SettableIntegerValue) property).set (((Integer) testValue).intValue ());
+            settableIntegerValue.set (((Integer) testValue).intValue ());
             return;
         }
 
-        if (property instanceof SettableDoubleValue)
+        if (property instanceof final SettableDoubleValue settableDoubleValue)
         {
-            ((SettableDoubleValue) property).set (((Double) testValue).doubleValue ());
+            settableDoubleValue.set (((Double) testValue).doubleValue ());
             return;
         }
 
-        if (property instanceof SettableEnumValue)
+        if (property instanceof final SettableEnumValue settableEnumValue)
         {
-            ((SettableEnumValue) property).set ((String) testValue);
+            settableEnumValue.set ((String) testValue);
             return;
         }
 
-        if (property instanceof SettableRangedValue)
+        if (property instanceof final SettableRangedValue settableRangedValue)
         {
-            ((SettableRangedValue) property).setImmediately (((Double) testValue).doubleValue ());
+            settableRangedValue.setImmediately (((Double) testValue).doubleValue ());
             return;
         }
 
-        if (property instanceof TimeSignatureValue)
+        if (property instanceof final TimeSignatureValue timeSignatureValue)
         {
-            ((TimeSignatureValue) property).set ((String) testValue);
+            timeSignatureValue.set ((String) testValue);
             return;
         }
 
-        if (property instanceof SettableColorValue)
+        if (property instanceof final SettableColorValue settableColorValue)
         {
             final Double [] color = (Double []) testValue;
-            ((SettableColorValue) property).set (color[0].floatValue (), color[1].floatValue (), color[2].floatValue ());
+            settableColorValue.set (color[0].floatValue (), color[1].floatValue (), color[2].floatValue ());
             return;
         }
 
@@ -1153,11 +1156,11 @@ public class TestFramework
 
 
     /**
-     * WORKAROUND: Bitwig reports the blue component of a color (getter and observer) one 8 bit
-     * step lower than the stored value, e.g. 112/255 instead of 113/255, while red and green are
+     * WORKAROUND: Bitwig reports the blue component of a color (getter and observer) one 8 bit step
+     * lower than the stored value, e.g. 112/255 instead of 113/255, while red and green are
      * correct. This was observed for colors picked in the Bitwig UI as well as for colors set via
-     * the API. Writing back a color that was read therefore makes it darker with each test run.
-     * To get the real value, one step is added again. A value of 0 is kept since it can't be
+     * the API. Writing back a color that was read therefore makes it darker with each test run. To
+     * get the real value, one step is added again. A value of 0 is kept since it can't be
      * distinguished from a stored value of 1. Remove this when Bitwig reports the correct value.
      *
      * @param blue The blue component as reported by Bitwig in the range of [0..1]

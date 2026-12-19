@@ -21,6 +21,8 @@ import de.mossgrabers.TestFramework;
  */
 public class TransportModule extends TestModule
 {
+    private static final String      TAG_TIME_START             = "001:01:01:00";
+
     private static final String []   LAUNCH_QUANTIZATION_VALUES =
     {
         "none",
@@ -119,16 +121,16 @@ public class TransportModule extends TestModule
         tf.testParameter ("transport.tempo", transport.tempo (), Double.valueOf (0.1393188854489164), Double.valueOf (0.0), Double.valueOf (1.0), Double.valueOf (0.1393188854489164), "110.00 BPM", "Tempo");
         // The play position was moved by playing in the isPlaying test, therefore reset it first
         host.scheduleTask (() -> tf.scheduleFunction (() -> transport.getPosition ().set (0.0)), TestFramework.ANSWER_DELAY);
-        tf.testSettableBeatTimeValue ("transport.getPosition", transport.getPosition (), Double.valueOf (0.0), Double.valueOf (0.0), Double.valueOf (1.0), Double.valueOf (10.0), "001:01:01:00");
+        tf.testSettableBeatTimeValue ("transport.getPosition", transport.getPosition (), Double.valueOf (0.0), Double.valueOf (0.0), Double.valueOf (1.0), Double.valueOf (10.0), TAG_TIME_START);
         // API 10
         tf.testDoubleValue ("transport.playPosition", transport.playPosition (), Double.valueOf (0.0), null, null, null);
         tf.testDoubleValue ("transport.playPositionInSeconds", transport.playPositionInSeconds (), Double.valueOf (0.0), null, null, null);
-        tf.testSettableBeatTimeValue ("transport.playStartPosition", transport.playStartPosition (), Double.valueOf (0.0), Double.valueOf (0.0), Double.valueOf (4.0), Double.valueOf (2.0), "001:01:01:00");
+        tf.testSettableBeatTimeValue ("transport.playStartPosition", transport.playStartPosition (), Double.valueOf (0.0), Double.valueOf (0.0), Double.valueOf (4.0), Double.valueOf (2.0), TAG_TIME_START);
         tf.testDoubleValue ("transport.playStartPositionInSeconds", transport.playStartPositionInSeconds (), Double.valueOf (0.0), Double.valueOf (0.0), Double.valueOf (2.0), Double.valueOf (1.0));
-        tf.testSettableBeatTimeValue ("transport.getInPosition", transport.getInPosition (), Double.valueOf (0.0), Double.valueOf (0.0), Double.valueOf (1.0), Double.valueOf (10.0), "001:01:01:00");
+        tf.testSettableBeatTimeValue ("transport.getInPosition", transport.getInPosition (), Double.valueOf (0.0), Double.valueOf (0.0), Double.valueOf (1.0), Double.valueOf (10.0), TAG_TIME_START);
         tf.testSettableBeatTimeValue ("transport.getOutPosition", transport.getOutPosition (), Double.valueOf (4.0), Double.valueOf (1.0), Double.valueOf (2.0), Double.valueOf (10.0), "002:01:01:00");
 
-        tf.testSettableBeatTimeValue ("transport.arrangerLoopStart", transport.arrangerLoopStart (), Double.valueOf (0.0), Double.valueOf (0.0), Double.valueOf (1.0), Double.valueOf (0.5), "001:01:01:00");
+        tf.testSettableBeatTimeValue ("transport.arrangerLoopStart", transport.arrangerLoopStart (), Double.valueOf (0.0), Double.valueOf (0.0), Double.valueOf (1.0), Double.valueOf (0.5), TAG_TIME_START);
         tf.testSettableBeatTimeValue ("transport.arrangerLoopDuration", transport.arrangerLoopDuration (), Double.valueOf (4.0), Double.valueOf (0.25), Double.valueOf (4.0), Double.valueOf (2.0), "001:00:00:00");
 
         tf.testParameter ("transport.crossfade", transport.crossfade (), Double.valueOf (0.5), Double.valueOf (0.0), Double.valueOf (1.0), Double.valueOf (0.75), "0.00 %", "Crossfade");

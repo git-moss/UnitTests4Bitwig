@@ -24,6 +24,7 @@ import de.mossgrabers.TestFramework;
  */
 public class TrackBankModule extends TestModule
 {
+    private static final String    TAG_COLOR    = ".color";
     private static final int       NUM_TRACKS   = 2;
     private static final int       NUM_SENDS    = 2;
     private static final int       NUM_SCENES   = 2;
@@ -107,7 +108,7 @@ public class TrackBankModule extends TestModule
             tf.testSettableBooleanValue (trackName + ".mute", track.mute (), Boolean.FALSE, null, null);
             tf.testSettableBooleanValue (trackName + ".solo", track.solo (), Boolean.FALSE, null, null);
             tf.testBooleanValue (trackName + ".isMutedBySolo", track.isMutedBySolo (), Boolean.FALSE);
-            tf.testSettableColorValue (trackName + ".color", track.color (), trackIdx == 0 ? COLOR_ORANGE : COLOR_PINK, trackIdx == 0 ? COLOR_PINK : COLOR_ORANGE);
+            tf.testSettableColorValue (trackName + TAG_COLOR, track.color (), trackIdx == 0 ? COLOR_ORANGE : COLOR_PINK, trackIdx == 0 ? COLOR_PINK : COLOR_ORANGE);
             tf.testParameter (trackName + ".volume", track.volume (), Double.valueOf (trackIdx == 0 ? 0.7937005259840999 : 0.5407418735600996), Double.valueOf (0), Double.valueOf (1.0), Double.valueOf (0.25), trackIdx == 0 ? "0.0 dB" : "-10.0 dB", "Volume", null, null, null);
             tf.testParameter (trackName + ".pan", track.pan (), Double.valueOf (0.5), Double.valueOf (0), Double.valueOf (1.0), Double.valueOf (0.25), "0.00 %", "Pan", null, null, null);
 
@@ -160,9 +161,9 @@ public class TrackBankModule extends TestModule
                 tf.testIntegerValue (slotName + ".sceneIndex", slot.sceneIndex (), Integer.valueOf (slotIdx));
                 // Only slots with a clip can change their color
                 if (trackIdx == slotIdx)
-                    tf.testSettableColorValue (slotName + ".color", slot.color (), trackIdx == 0 ? COLOR_BLUE : COLOR_PINK, trackIdx == 0 ? COLOR_PINK : COLOR_BLUE);
+                    tf.testSettableColorValue (slotName + TAG_COLOR, slot.color (), trackIdx == 0 ? COLOR_BLUE : COLOR_PINK, trackIdx == 0 ? COLOR_PINK : COLOR_BLUE);
                 else
-                    tf.testColorValue (slotName + ".color", slot.color (), NO_COLOR[0], NO_COLOR[1], NO_COLOR[2]);
+                    tf.testColorValue (slotName + TAG_COLOR, slot.color (), NO_COLOR[0], NO_COLOR[1], NO_COLOR[2]);
 
                 // States
                 tf.testBooleanValue (slotName + ".isPlaying", slot.isPlaying (), Boolean.FALSE);

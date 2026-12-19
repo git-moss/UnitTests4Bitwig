@@ -22,14 +22,16 @@ import com.bitwig.extension.controller.api.PopupBrowser;
  */
 public class BrowserModule extends TestModule
 {
-    private static final int       NUM_SENDS       = 2;
-    private static final int       NUM_SECTIONS    = 8;
+    private static final String    NAME_DEVICE         = "Device";
+    private static final String    NAME_BITWIG_PRESETS = "Bitwig Presets";
+    private static final int       NUM_SENDS           = 2;
+    private static final int       NUM_SECTIONS        = 8;
 
-    private static final String [] BROWSER_COLUMNS =
+    private static final String [] BROWSER_COLUMNS     =
     {
         "Devices",
         "Plug-ins",
-        "Bitwig Presets",
+        NAME_BITWIG_PRESETS,
         "Plug-in Presets",
         "Samples",
         "Multisamples",
@@ -40,11 +42,11 @@ public class BrowserModule extends TestModule
         "Sliced Audio"
     };
 
-    private static final String [] FILTER_COLUMNS  =
+    private static final String [] FILTER_COLUMNS      =
     {
         "Category",
         "Creator",
-        "Device",
+        NAME_DEVICE,
         "Device Type",
         "File Type",
         "Location",
@@ -52,7 +54,7 @@ public class BrowserModule extends TestModule
         "Tags"
     };
 
-    private static final String [] WILDCARD_ITEMS  =
+    private static final String [] WILDCARD_ITEMS      =
     {
         "Any Category",
         "Any Creator",
@@ -64,13 +66,13 @@ public class BrowserModule extends TestModule
         "Any Tags"
     };
 
-    private static final String [] FILTER_SECTIONS =
+    private static final String [] FILTER_SECTIONS     =
     {
         "Location",
         "File Kind",
         "Category",
         "Creator",
-        "Device",
+        NAME_DEVICE,
         "Tags"
     };
 
@@ -110,7 +112,7 @@ public class BrowserModule extends TestModule
         host.scheduleTask (() -> tf.scheduleFunction (() -> browser.selectedContentTypeIndex ().set (2)), TestFramework.ANSWER_DELAY);
 
         tf.testBooleanValue ("browser.exists", browser.exists (), Boolean.TRUE);
-        tf.testStringValue ("browser.selectedContentTypeName", browser.selectedContentTypeName (), "Bitwig Presets");
+        tf.testStringValue ("browser.selectedContentTypeName", browser.selectedContentTypeName (), NAME_BITWIG_PRESETS);
         tf.testStringArrayValue ("browser.contentTypeNames", browser.contentTypeNames (), BROWSER_COLUMNS);
 
         tf.testStringValue ("browser.title", browser.title (), "Select replacement content");
@@ -135,7 +137,7 @@ public class BrowserModule extends TestModule
         // depend on the installed content, therefore they are not tested
         tf.testStringValue ("browser.searchText", browser.searchText (), "", "A", "My Search", "Test");
         tf.testStringValue ("browser.selectedSourceName", browser.selectedSourceName (), "Everything");
-        tf.testStringValue ("browser.filterSummary", browser.filterSummary (), "Bitwig Presets");
+        tf.testStringValue ("browser.filterSummary", browser.filterSummary (), NAME_BITWIG_PRESETS);
         tf.testIntegerValue ("browser.sources.selectedIndex", browser.sources ().selectedIndex (), Integer.valueOf (-1));
 
         // The shown filter sections depend on the source and the content type
@@ -168,7 +170,7 @@ public class BrowserModule extends TestModule
         tf.testStringValue (columnName + ".name", column.name (), name);
         tf.testStringValue (columnName + ".getWildcardItem.name", column.getWildcardItem ().name (), WILDCARD_ITEMS[index]);
         // The device and collections columns have no selected wildcard item
-        tf.testBooleanValue (columnName + ".getWildcardItem.isSelected", column.getWildcardItem ().isSelected (), Boolean.valueOf (!"Device".equals (name) && !"Collections".equals (name)));
+        tf.testBooleanValue (columnName + ".getWildcardItem.isSelected", column.getWildcardItem ().isSelected (), Boolean.valueOf (!NAME_DEVICE.equals (name) && !"Collections".equals (name)));
 
         // API 26
         tf.testBooleanValue (columnName + ".isFiltering", column.isFiltering (), Boolean.FALSE);
